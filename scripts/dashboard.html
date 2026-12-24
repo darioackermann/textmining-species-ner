@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Species NER · LLM experiments (live)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --base: #c2c2c2; --ring: rgba(11,11,11,.10);
+    --good: #006c10; --bad: #dc3c3d;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --base: #474747; --ring: rgba(255,255,255,.10);
+      --good: #53c556; --bad: #eb6263;
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1320px; margin: 0 auto; padding: 20px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 2px; } h2 { font-size: 15px; margin: 0 0 4px; }
+  .sub { color: var(--ink2); font-size: 13px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px 18px; margin-top: 16px; }
+  .tn { font-variant-numeric: tabular-nums; }
+  header { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
+  .stats { display: flex; flex-wrap: wrap; gap: 28px; }
+  .stat b { display: block; font-size: 22px; font-weight: 600; } .stat span { color: var(--ink2); font-size: 12px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .dot.stale { background: var(--bad); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 2px; color: var(--ink2); font-size: 12px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-top: 10px; }
+  .plot { position: relative; height: 230px; padding: 20px 0 40px 34px; }
+  .area { position: relative; height: 100%; }
+  .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); } .gl.base { border-top-color: var(--base); }
+  .gl i { position: absolute; left: -34px; top: -8px; width: 28px; text-align: right; font-style: normal; color: var(--ink2); font-size: 11px; }
+  .bars { position: absolute; inset: 0; display: flex; justify-content: space-around; align-items: stretch; }
+  .grp { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .grp .row { display: flex; gap: 2px; height: 100%; }
+  .bar { position: relative; width: 24px; height: 100%; }
+  .bar .v { position: absolute; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink); white-space: nowrap; }
+  .bar .fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bar .fill.run { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 3px, transparent 3px 7px); outline: 1px dashed currentColor; outline-offset: -1px; }
+  .bar .tick { position: absolute; left: -2px; right: -2px; border-top: 2px solid var(--ink); } .bar .whisk { position: absolute; left: 50%; width: 0; border-left: 1.5px solid var(--ink2); }
+  .seg3 { display: inline-flex; border: 1px solid var(--base); border-radius: 14px; overflow: hidden; } .seg3 button { font: inherit; font-size: 12px; padding: 3px 12px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; }
+  .seg3 button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .erow { display: grid; grid-template-columns: 215px 1fr; gap: 10px; align-items: center; padding: 3px 0; font-size: 12.5px; } .ebar { display: flex; gap: 2px; height: 16px; align-items: center; }
+  .seg { height: 100%; font-size: 11px; line-height: 16px; text-align: center; overflow: hidden; color: var(--surface); min-width: 0; }
+  .seg.bd { background: repeating-linear-gradient(45deg, var(--ink2) 0 3px, var(--surface) 3px 6px); color: var(--ink); border: 1px solid var(--ink2); border-radius: 3px 0 0 3px; }
+  .seg.fp { background: var(--ink2); } .seg.fn { background: var(--base); color: var(--ink); border-radius: 0 3px 3px 0; }
+  .keysw { display: inline-block; width: 22px; height: 10px; vertical-align: -1px; margin-right: 5px; }
+  .chip.bd { color: var(--ink); border-color: var(--ink2); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--grid) 4px 5px); } .chip small { color: var(--ink2); }
+  select { font: inherit; font-size: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--base); border-radius: 6px; padding: 2px 6px; }
+  .glabel { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--ink2); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { color: var(--ink2); font-weight: 500; font-size: 12px; } th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  .scroll { overflow-x: auto; }
+  .prog { display: inline-block; width: 80px; height: 6px; background: var(--grid); border-radius: 3px; vertical-align: middle; margin-right: 6px; overflow: hidden; } .prog i { display: block; height: 100%; background: var(--ink2); }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--base); color: var(--ink2); } .tag.run { color: var(--good); border-color: var(--good); }
+  #feed { max-height: 560px; overflow-y: auto; padding-right: 6px; }
+  .feed .item { padding: 8px 0; border-bottom: 1px solid var(--grid); } .feed .meta { color: var(--ink2); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .feed .txt { margin: 3px 0 5px; max-width: 1100px; } .chip { display: inline-block; margin: 0 6px 2px 0; padding: 0 7px; border-radius: 9px; border: 1px solid var(--base); font-size: 12px; }
+  .chip.ok { color: var(--good); border-color: var(--good); } .chip.fp { color: var(--bad); border-color: var(--bad); } .chip.fn { color: var(--ink2); border-style: dashed; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; } .tabs button { font: inherit; padding: 3px 12px; border-radius: 14px; border: 1px solid var(--base); background: transparent; color: var(--ink2); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  pre { margin: 0; padding: 12px; background: var(--page); border: 1px solid var(--ring); border-radius: 8px; white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 420px; overflow: auto; }
+  #tip { position: fixed; pointer-events: none; z-index: 9; background: var(--ink); color: var(--surface); padding: 6px 9px; border-radius: 6px; font-size: 12px; display: none; max-width: 300px; white-space: pre-line; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Species NER — LLM experiments</h1><div class="sub">Validation sentences · every score is computed live from the cached answers with the shared evaluator</div></div>
+    <div class="stats tn" id="stats"></div>
+  </header>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-start">
+      <div><h2>Entity F1 by prompt</h2>
+        <div class="sub"><b style="color:var(--ink)">strict</b> exact span · <b style="color:var(--ink)">canonical</b> exact span after cutting strain / "sp. nov." tails from gold and predictions · <b style="color:var(--ink)">overlap</b> same organism, any overlapping span. Striped = run in progress.</div></div>
+      <div style="display:flex;gap:14px;align-items:center"><div class="seg3" id="metricSw"></div><div class="live"><span class="dot" id="dot"></span><span id="upd">connecting…</span></div></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where the errors come from <span class="sub">(strict scoring, counts per run)</span></h2>
+    <div class="legend"><span><i class="keysw" style="background:repeating-linear-gradient(45deg,var(--ink2) 0 3px,var(--surface) 3px 6px);border:1px solid var(--ink2)"></i>boundary-only: right organism, different span (strict counts 1 false alarm <i>and</i> 1 miss; here once)</span><span><i class="keysw" style="background:var(--ink2)"></i>false alarm: nothing in the gold overlaps</span><span><i class="keysw" style="background:var(--base)"></i>miss: no prediction overlaps the gold</span></div>
+    <div id="errs"></div>
+  </section>
+
+  <section class="card"><h2>Runs <span class="sub">(table view of the same data)</span></h2><div class="scroll"><table class="tn" id="runs"></table></div></section>
+
+  <section class="card feed"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2>Live feed <span class="sub">— newest answers first</span></h2><label class="sub">show <select id="ffilter"><option value="all">all answers</option><option value="err">errors only</option><option value="bd">boundary cases only</option></select></label></div>
+    <div class="sub" style="margin-bottom:6px">✓ matched gold · ✗ false alarm · dashed = missed · hatched ≈ same organism, different span ("canonical match" = identical after removing the strain / "sp. nov." tail)</div><div id="feed"></div></section>
+
+  <section class="card"><h2>Prompts</h2><div class="sub">Exactly what each model receives as the user message (a real validation sentence is appended).</div>
+    <div class="tabs" id="tabDs"></div><div class="tabs" id="tabVar"></div><div class="grid2"><div><div class="sub" style="margin-bottom:4px">Instruction</div><pre id="pIns"></pre></div><div><div class="sub" style="margin-bottom:4px">Full prompt for one example sentence</div><pre id="pEx"></pre></div></div></section>
+</main>
+<div id="tip"></div>
+<script>
+const SLOT = {'gpt-6.1-sol':1,'deepseek-v4-pro':2,'deepseek-v4-pro-nothink':3,'gpt-6.1-sol-healthcare':4,'claude-sonnet-5-5':5,'cli-claude-sonnet-5-5':5,'gw-claude-sonnet-5-5':5,'deepseek-flash':6,'cli-claude-haiku-5-5':7};
+const col = m => `var(--s${SLOT[m]||8})`;
+const fmt = (x, d=3) => x==null ? 'n/a' : x.toFixed(d);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DS = {linnaeus:'LINNAEUS', s800:'Species-800'};
+const setting = g => g.src ? `${g.src[0].toUpperCase()}→${g.ds[0].toUpperCase()}` : '';
+const METRICS = {strict:['strict','f1'], canonical:['canonical','f1_ca'], overlap:['overlap','f1_ov']};
+let S = null, P = null, selDs = 'linnaeus', selVar = 'P0', metric = 'strict', ffilter = 'all';
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.display='none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display='block'; tip.style.left = Math.min(e.clientX+12, innerWidth-340)+'px'; tip.style.top = (e.clientY+14)+'px'; });
+
+function renderStats() {
+  const t = S.totals;
+  document.getElementById('stats').innerHTML = [[t.calls.toLocaleString(), `answers · window ${S.hours} h`], ['$'+t.cost.toFixed(3), 'list-price spend (window)'],
+    [(t.in/1e3).toFixed(0)+'k / '+(t.out/1e3).toFixed(0)+'k', 'input / output tokens (window)'],
+    ['$'+t.ledger_cost.toFixed(2), `all-time ledger · ${t.ledger_calls.toLocaleString()} calls`]].map(([a,b]) => `<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+}
+function renderChart() {
+  const sw = document.getElementById('metricSw');
+  sw.innerHTML = Object.entries(METRICS).map(([k,[l]]) => `<button aria-pressed="${k===metric}" data-k="${k}">${l}</button>`).join('');
+  sw.onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; renderChart(); } };
+  const key = METRICS[metric][1];
+  const models = [...new Set(S.groups.map(g => g.model))].sort((a,b) => (SLOT[a]||9)-(SLOT[b]||9));
+  document.getElementById('legend').innerHTML = models.map(m => `<span><i class="sw" style="background:${col(m)}"></i>${esc(m)}</span>`).join('') +
+    `<span style="margin-left:auto">${metric!=='overlap'?'<b style="border-top:2px solid var(--ink);display:inline-block;width:14px;vertical-align:3px"></b> overlap F1 &nbsp;':''}${metric==='strict'?'<b style="border-left:1.5px solid var(--ink2);display:inline-block;height:12px;vertical-align:-2px;margin:0 5px 0 4px"></b>95% CI (bootstrap over sentences)':''}</span>`;
+  const out = [];
+  for (const ds of [...new Set(S.groups.map(g => g.ds))]) {
+    const gs = S.groups.filter(g => g.ds === ds);
+    const cols = [...new Set(gs.map(g => `${g.shots}|${g.variant}|${g.src||''}`))].sort();
+    const bars = cols.map(c => { const [k, v, sr] = c.split('|');
+      const row = models.map(m => gs.find(g => g.model === m && `${g.shots}|${g.variant}|${g.src||''}` === c)).map(g => {
+        if (!g) return `<div class="bar"></div>`;
+        const val = g[key], h = val == null ? 0 : val * 100, run = g.state === 'running' || (g.expected && g.n < g.expected);
+        const tt = `${g.model} · ${v} · k=${k}\nstrict ${fmt(g.f1)}${g.ci?` [${fmt(g.ci[0],2)}–${fmt(g.ci[1],2)}]`:''}  canonical ${fmt(g.f1_ca)}  overlap ${fmt(g.f1_ov)}\nP ${fmt(g.p)}  R ${fmt(g.r)}\nerrors: boundary-only ${g.eb.boundary_only} · false alarm ${g.eb.pure_fp} · miss ${g.eb.pure_fn}\n${g.n}${g.expected?'/'+g.expected:''} sentences · ${g.out_per_call.toFixed(0)} out tok/call · ${run?'running':'complete'}`;
+        const tick = metric !== 'overlap' && g.f1_ov != null ? `<div class="tick" style="bottom:${g.f1_ov*100}%"></div>` : '';
+        const wh = metric === 'strict' && g.ci ? `<div class="whisk" style="bottom:${g.ci[0]*100}%;height:${(g.ci[1]-g.ci[0])*100}%"></div>` : '';
+        const top = Math.max(h, metric !== 'overlap' && g.f1_ov != null ? g.f1_ov*100 : 0, metric === 'strict' && g.ci ? g.ci[1]*100 : 0);
+        return `<div class="bar" data-tip="${esc(tt)}"><span class="v tn" style="bottom:calc(${top}% + 3px)">${val==null?'':fmt(val,2)}</span><div class="fill ${run?'run':''}" style="height:${h}%;background-color:${col(g.model)};color:${col(g.model)}"></div>${wh}${tick}</div>`; }).join('');
+      return `<div class="grp"><div class="row">${row}</div><div class="glabel">${v}${+k?` · k=${k}${sr?` · ${sr[0].toUpperCase()}→${ds[0].toUpperCase()}`:''}`:''}</div></div>`; }).join('');
+    out.push(`<div><div class="sub" style="margin-bottom:2px"><b style="color:var(--ink)">${DS[ds]||ds}</b> validation · ${METRICS[metric][0]} F1</div><div class="plot"><div class="area">
+      <div class="gl" style="top:0"><i>1.0</i></div><div class="gl" style="top:50%"><i>0.5</i></div><div class="gl base" style="top:100%"><i>0</i></div><div class="bars">${bars}</div></div></div></div>`);
+  }
+  document.getElementById('panels').innerHTML = out.join('') || '<div class="sub">no runs in the time window yet</div>';
+}
+function renderErrors() {
+  const html = [];
+  for (const ds of [...new Set(S.groups.map(g => g.ds))]) {
+    const gs = S.groups.filter(g => g.ds === ds), mx = Math.max(1, ...gs.map(g => g.eb.boundary_only + g.eb.pure_fp + g.eb.pure_fn));
+    html.push(`<div class="sub" style="margin:10px 0 2px"><b style="color:var(--ink)">${DS[ds]||ds}</b></div>` + gs.map(g => { const e = g.eb, tot = e.boundary_only + e.pure_fp + e.pure_fn, w = x => 100 * x / mx;
+      const seg = (cls, n, lab) => n ? `<div class="seg ${cls}" style="width:${w(n)*0.8}%" data-tip="${lab}: ${n}">${w(n) > 5 ? (cls === 'bd' ? `<b style="background:var(--surface);color:var(--ink);padding:0 4px;border-radius:3px">${n}</b>` : n) : ''}</div>` : '';
+      return `<div class="erow"><div><i class="sw" style="background:${col(g.model)}"></i>${esc(g.model)} · ${g.variant}${g.shots?` · k=${g.shots} ${setting(g)}`:''}</div><div class="ebar tn">${seg('bd', e.boundary_only, 'boundary-only')}${seg('fp', e.pure_fp, 'false alarm')}${seg('fn', e.pure_fn, 'miss')}<span class="sub" style="margin-left:6px;white-space:nowrap">${tot} errors · ${e.tp} correct</span></div></div>`; }).join(''));
+  }
+  document.getElementById('errs').innerHTML = html.join('') || '<div class="sub">no runs yet</div>';
+}
+function renderTable() {
+  const head = ['dataset','prompt','k','model','progress','strict F1','canonical','overlap','P','R','boundary / FP / miss','out tok/call','cached','list $','calls/min','status'];
+  const rows = S.groups.map(g => { const pct = g.expected ? Math.min(100, 100*g.n/g.expected) : 100, e = g.eb;
+    return `<tr><td class="l">${DS[g.ds]||g.ds}</td><td class="l">${g.variant}</td><td>${g.shots}${g.src?` <span class="sub">${setting(g)}</span>`:''}</td><td class="l"><i class="sw" style="background:${col(g.model)}"></i>${esc(g.model)}</td>
+    <td class="l"><span class="prog"><i style="width:${pct}%"></i></span>${g.n}${g.expected?'/'+g.expected:''}</td><td><b>${fmt(g.f1)}</b>${g.ci?` <span class="sub">[${fmt(g.ci[0],2)}–${fmt(g.ci[1],2)}]</span>`:''}</td><td>${fmt(g.f1_ca)}</td><td>${fmt(g.f1_ov)}</td><td>${fmt(g.p)}</td><td>${fmt(g.r)}</td>
+    <td>${e.boundary_only} / ${e.pure_fp} / ${e.pure_fn}</td><td>${g.out_per_call.toFixed(1)}</td><td>${g.in?Math.round(100*g.cached/g.in)+'%':'–'}</td><td>${g.cost.toFixed(3)}</td><td>${g.per_min.toFixed(1)}</td>
+    <td><span class="tag ${g.state==='running'?'run':''}">${g.state==='running'?'● running':(g.state==='idle'?`idle ${g.age>=3600?Math.round(g.age/3600)+' h':Math.round(g.age/60)+' min'} (stopped or queued)`:g.state)}</span>${g.bad?` <span class="sub">${g.bad} unparsable</span>`:''}</td></tr>`; }).join('');
+  document.getElementById('runs').innerHTML = `<thead><tr>${head.map((h,i)=>`<th class="${i<5&&i!=2?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+}
+function renderFeed() {
+  const items = S.feed.filter(r => ffilter === 'all' || (ffilter === 'err' ? r.marks.some(m => m.k !== 'tp') : r.marks.some(m => m.k === 'bd'))).slice(0, 60);
+  document.getElementById('feed').innerHTML = items.map(r => {
+    const time = new Date(r.t*1000).toLocaleTimeString();
+    const chips = r.marks.map(m => m.k === 'tp' ? `<span class="chip ok">✓ ${esc(m.p)}</span>`
+      : m.k === 'bd' ? `<span class="chip bd" data-tip="Same organism, different span. Strict scoring: one false alarm AND one miss. Overlap scoring: correct.${m.canon?'\nCanonical scoring: correct (identical after removing the strain / sp. nov. tail).':''}">≈ boundary · model: <b>${esc(m.p)}</b> · gold: <b>${esc(m.g)}</b>${m.canon?' <small>(canonical match)</small>':''}</span>`
+      : m.k === 'fp' ? `<span class="chip fp">✗ ${esc(m.p)}</span>` : `<span class="chip fn">missed: ${esc(m.g)}</span>`).join('') || '<span class="sub">no mentions predicted, none in gold ✓</span>';
+    return `<div class="item"><div class="meta tn"><span>${time}</span><span><i class="sw" style="background:${col(r.model)}"></i>${esc(r.model)}</span><span>${r.variant} · k=${r.shots}</span><span>${DS[r.ds]||r.ds}</span><span>${r.in} in${r.cached?` (${r.cached} cached)`:''} · ${r.out} out tok</span>${r.bad?'<span class="chip fp">unparsable answer</span>':''}</div>
+      <div class="txt">${esc(r.text.length>260 ? r.text.slice(0,260)+'…' : r.text)}</div><div>${chips}</div></div>`; }).join('') || '<div class="sub">nothing matches this filter yet</div>';
+}
+function renderPrompts() {
+  if (!P) return;
+  const tabs = (id, items, sel, fn) => { const el = document.getElementById(id); el.innerHTML = items.map(([k,l]) => `<button aria-pressed="${k===sel}" data-k="${k}">${l}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.k); renderPrompts(); } }; };
+  tabs('tabDs', Object.entries(DS), selDs, k => selDs = k);
+  tabs('tabVar', [['P0','P0 bare'],['P1','P1 generic guidelines'],['P1b','P1b = P1 without strain clause (post-hoc)'],['P2','P2 + corpus convention (oracle)']], selVar, k => selVar = k);
+  const p = P[`${selVar}|${selDs}`]; document.getElementById('pIns').textContent = p.instruction; document.getElementById('pEx').textContent = p.example;
+}
+async function poll() {
+  try { const nS = await (await fetch('/api/state')).json(); if (nS.loading) { document.getElementById('upd').textContent = 'computing the first snapshot (about a minute)…'; return; } S = nS; renderStats(); renderChart(); renderErrors(); renderTable(); renderFeed();
+    document.getElementById('upd').textContent = 'updated ' + new Date().toLocaleTimeString(); document.getElementById('dot').classList.remove('stale');
+  } catch (e) { document.getElementById('upd').textContent = 'server not reachable'; document.getElementById('dot').classList.add('stale'); }
+}
+document.getElementById('ffilter').onchange = e => { ffilter = e.target.value; if (S) renderFeed(); };
+(async () => { P = await (await fetch('/api/prompts')).json(); renderPrompts(); poll(); setInterval(poll, 3000); })();
+</script>
+</body>
+</html>

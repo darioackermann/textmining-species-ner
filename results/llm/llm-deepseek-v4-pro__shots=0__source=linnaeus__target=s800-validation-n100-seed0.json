@@ -1,0 +1,42 @@
+{
+ "model_config": "deepseek/deepseek-v4-pro/T=0.0/max=8192/[('reasoning_effort', 'low')]",
+ "date": "2026-12-20",
+ "status": "ok",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 8719,
+  "cached_tokens": 384,
+  "output_tokens": 19495,
+  "cost_usd": 0.088219296,
+  "new_cost_usd": 0.087326976,
+  "new_input_tokens": 8487,
+  "new_cached_tokens": 384,
+  "new_output_tokens": 19347
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.5892857142857143,
+   "recall": 0.868421052631579,
+   "f1": 0.7021276595744681,
+   "n_pred": 56,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 0.9,
+   "recall": 1.0,
+   "f1": 0.9473684210526316,
+   "n_pred": 10,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.5217391304347826,
+   "recall": 0.8275862068965517,
+   "f1": 0.64,
+   "n_pred": 46,
+   "n_gold": 29
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model_config": "deepseek/deepseek-v4-pro/T=0.0/max=8192/[]",
+ "date": "2026-12-20",
+ "status": "reconstructed from console output (original file overwritten by later runs): thinking ON, provider-default effort, max_tokens 8192; P=.615 R=.632 F1=.623, 11/100 empty answers",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 11,
+  "unmatched_mentions": 0,
+  "input_tokens": 104919,
+  "cached_tokens": 88064,
+  "output_tokens": 245576,
+  "cost_usd": 0.9986,
+  "new_cost_usd": 0.9896,
+  "new_input_tokens": 100839,
+  "new_cached_tokens": 88064,
+  "new_output_tokens": 243496
+ },
+ "metrics": null
+}

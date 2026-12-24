@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# raw/derived data and API keys stay out of git; results/*.json (metrics) are tracked
+data/*
+!data/.gitkeep
+results/llm_cache/
+.env
+# local-only (not part of the published repo)
+configs/
+report/worklog.md
+report/handover/
+*.zip
+report.tex
+report/

@@ -1,0 +1,3063 @@
+{
+ "linnaeus|gpt-6.1-sol zero-shot": {
+  "tp": 894,
+  "gold": 1433,
+  "cats": {
+   "miss": {
+    "lowercase common name / word": 28,
+    "person word (patients, people, subjects, ...)": 461,
+    "strain / code with digits": 2,
+    "'human' / 'humans'": 4,
+    "abbreviated binomial (E . coli)": 1,
+    "other": 1,
+    "single capitalised name (genus-like)": 2
+   },
+   "false alarm": {
+    "single capitalised name (genus-like)": 70,
+    "lowercase common name / word": 41,
+    "other": 10,
+    "capitalised binomial (Genus species)": 4,
+    "'human' / 'humans'": 4,
+    "strain / code with digits": 9
+   },
+   "boundary-only": {
+    "gold continues with strain / code": 33,
+    "other partial overlap": 7
+   }
+  },
+  "examples": {
+   "miss|lowercase common name / word": [
+    [
+     "boy",
+     10
+    ],
+    [
+     "bovine",
+     7
+    ],
+    [
+     "smallpox",
+     2
+    ],
+    [
+     "chick",
+     2
+    ],
+    [
+     "goat",
+     1
+    ],
+    [
+     "mouse",
+     1
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Drosophila",
+     20
+    ],
+    [
+     "Ascaris",
+     13
+    ],
+    [
+     "Simmental",
+     11
+    ],
+    [
+     "Culex",
+     9
+    ],
+    [
+     "Viper",
+     2
+    ],
+    [
+     "Pileated",
+     2
+    ]
+   ],
+   "miss|person word (patients, people, subjects, ...)": [
+    [
+     "patients",
+     151
+    ],
+    [
+     "women",
+     57
+    ],
+    [
+     "men",
+     47
+    ],
+    [
+     "patient",
+     46
+    ],
+    [
+     "persons",
+     36
+    ],
+    [
+     "people",
+     31
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "woodpecker",
+     6
+    ],
+    [
+     "sand flies",
+     5
+    ],
+    [
+     "sand fly",
+     4
+    ],
+    [
+     "mosquito",
+     3
+    ],
+    [
+     "rat",
+     2
+    ],
+    [
+     "quail",
+     2
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "SV40",
+     1
+    ],
+    [
+     "YJ016",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "Brown Swiss",
+     5
+    ],
+    [
+     "Bavarian Simmental",
+     2
+    ],
+    [
+     "lambda ZAP phage",
+     1
+    ],
+    [
+     "phage CTX phi",
+     1
+    ],
+    [
+     "Streptococcus Pneumoniae",
+     1
+    ]
+   ],
+   "miss|'human' / 'humans'": [
+    [
+     "human",
+     3
+    ],
+    [
+     "Human",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Sand fly",
+     2
+    ],
+    [
+     "Crithidia luciliae",
+     1
+    ],
+    [
+     "Escherichia coli",
+     1
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Photobacterium profundum SS9' pred='Photobacterium profundum'",
+     4
+    ],
+    [
+     "gold='V . vulnificus CMCP6' pred='V . vulnificus'",
+     4
+    ],
+    [
+     "gold='Photobacterium profundum 3TCK' pred='Photobacterium profundum'",
+     3
+    ],
+    [
+     "gold='Vibrio MED222' pred='Vibrio'",
+     3
+    ],
+    [
+     "gold='Vibrio cholerae 0395' pred='Vibrio cholerae'",
+     2
+    ],
+    [
+     "gold='Vibrio cholerae MO10' pred='Vibrio cholerae'",
+     2
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "C . quiquefasciatusshowed",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "C .",
+     1
+    ]
+   ],
+   "false alarm|'human' / 'humans'": [
+    [
+     "Human",
+     3
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Bovine",
+     1
+    ],
+    [
+     "Drosophila",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='calves' pred='Simmental calves'",
+     3
+    ],
+    [
+     "gold='nude mice' pred='mice'",
+     2
+    ],
+    [
+     "gold='cattle' pred='Simmental cattle'",
+     1
+    ],
+    [
+     "gold='cow' pred='Simmental cow'",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "M13",
+     5
+    ],
+    [
+     "M13K07 helper phage",
+     2
+    ],
+    [
+     "murine herpesvirus - 68",
+     1
+    ],
+    [
+     "M13 phage",
+     1
+    ]
+   ]
+  }
+ },
+ "linnaeus|gpt-6.1-sol in-domain k=20": {
+  "tp": 1360,
+  "gold": 1433,
+  "cats": {
+   "miss": {
+    "lowercase common name / word": 19,
+    "strain / code with digits": 2,
+    "'human' / 'humans'": 2,
+    "abbreviated binomial (E . coli)": 1,
+    "other": 1,
+    "person word (patients, people, subjects, ...)": 11,
+    "single capitalised name (genus-like)": 2
+   },
+   "false alarm": {
+    "lowercase common name / word": 123,
+    "single capitalised name (genus-like)": 79,
+    "person word (patients, people, subjects, ...)": 29,
+    "other": 10,
+    "capitalised binomial (Genus species)": 5,
+    "'human' / 'humans'": 7,
+    "strain / code with digits": 9
+   },
+   "boundary-only": {
+    "gold continues with strain / code": 33,
+    "other partial overlap": 2
+   }
+  },
+  "examples": {
+   "miss|lowercase common name / word": [
+    [
+     "bovine",
+     12
+    ],
+    [
+     "smallpox",
+     2
+    ],
+    [
+     "yeast",
+     2
+    ],
+    [
+     "boy",
+     1
+    ],
+    [
+     "murine",
+     1
+    ],
+    [
+     "horseradish",
+     1
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "elderly",
+     8
+    ],
+    [
+     "mother",
+     7
+    ],
+    [
+     "females",
+     6
+    ],
+    [
+     "woodpecker",
+     6
+    ],
+    [
+     "sand flies",
+     5
+    ],
+    [
+     "fetuses",
+     5
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Drosophila",
+     20
+    ],
+    [
+     "Ascaris",
+     13
+    ],
+    [
+     "Simmental",
+     11
+    ],
+    [
+     "Culex",
+     9
+    ],
+    [
+     "Viper",
+     2
+    ],
+    [
+     "Pileated",
+     2
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "SV40",
+     1
+    ],
+    [
+     "YJ016",
+     1
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "subjects",
+     19
+    ],
+    [
+     "individuals",
+     5
+    ],
+    [
+     "adults",
+     2
+    ],
+    [
+     "patient",
+     2
+    ],
+    [
+     "Subjects",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "Brown Swiss",
+     5
+    ],
+    [
+     "St .",
+     2
+    ],
+    [
+     "lambda ZAP phage",
+     1
+    ],
+    [
+     "phage CTX phi",
+     1
+    ],
+    [
+     "Streptococcus Pneumoniae",
+     1
+    ]
+   ],
+   "miss|'human' / 'humans'": [
+    [
+     "Human",
+     1
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Sand fly",
+     2
+    ],
+    [
+     "Crithidia luciliae",
+     1
+    ],
+    [
+     "Escherichia coli",
+     1
+    ],
+    [
+     "Male fetuses",
+     1
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Photobacterium profundum SS9' pred='Photobacterium profundum'",
+     4
+    ],
+    [
+     "gold='V . vulnificus CMCP6' pred='V . vulnificus'",
+     4
+    ],
+    [
+     "gold='Photobacterium profundum 3TCK' pred='Photobacterium profundum'",
+     3
+    ],
+    [
+     "gold='Vibrio MED222' pred='Vibrio'",
+     3
+    ],
+    [
+     "gold='Vibrio cholerae 0395' pred='Vibrio cholerae'",
+     2
+    ],
+    [
+     "gold='Vibrio cholerae MO10' pred='Vibrio cholerae'",
+     2
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "C . quiquefasciatusshowed",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "C .",
+     1
+    ]
+   ],
+   "miss|person word (patients, people, subjects, ...)": [
+    [
+     "participant",
+     4
+    ],
+    [
+     "participants",
+     2
+    ],
+    [
+     "person",
+     2
+    ],
+    [
+     "patient",
+     1
+    ],
+    [
+     "Women",
+     1
+    ],
+    [
+     "child",
+     1
+    ]
+   ],
+   "false alarm|'human' / 'humans'": [
+    [
+     "Human",
+     6
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Bovine",
+     1
+    ],
+    [
+     "Drosophila",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='nude mice' pred='mice'",
+     2
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "M13",
+     5
+    ],
+    [
+     "murine herpesvirus - 68",
+     1
+    ],
+    [
+     "M13K07 helper phage",
+     1
+    ],
+    [
+     "M13K07",
+     1
+    ],
+    [
+     "M13 phage",
+     1
+    ]
+   ]
+  }
+ },
+ "linnaeus|deepseek-v4-pro zero-shot": {
+  "tp": 875,
+  "gold": 1433,
+  "cats": {
+   "false alarm": {
+    "single capitalised name (genus-like)": 57,
+    "lowercase common name / word": 41,
+    "other": 5,
+    "'human' / 'humans'": 8,
+    "capitalised binomial (Genus species)": 6,
+    "strain / code with digits": 9
+   },
+   "miss": {
+    "lowercase common name / word": 43,
+    "person word (patients, people, subjects, ...)": 462,
+    "strain / code with digits": 2,
+    "'human' / 'humans'": 5,
+    "abbreviated binomial (E . coli)": 1,
+    "other": 1,
+    "single capitalised name (genus-like)": 2
+   },
+   "boundary-only": {
+    "prediction longer (other)": 2,
+    "gold continues with strain / code": 33,
+    "other partial overlap": 7
+   }
+  },
+  "examples": {
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Drosophila",
+     20
+    ],
+    [
+     "Ascaris",
+     12
+    ],
+    [
+     "Culex",
+     8
+    ],
+    [
+     "Viper",
+     2
+    ],
+    [
+     "Vibrio",
+     2
+    ],
+    [
+     "Worms",
+     1
+    ]
+   ],
+   "miss|lowercase common name / word": [
+    [
+     "bovine",
+     12
+    ],
+    [
+     "boy",
+     10
+    ],
+    [
+     "calf",
+     7
+    ],
+    [
+     "mouse",
+     5
+    ],
+    [
+     "smallpox",
+     2
+    ],
+    [
+     "goat",
+     1
+    ]
+   ],
+   "miss|person word (patients, people, subjects, ...)": [
+    [
+     "patients",
+     151
+    ],
+    [
+     "women",
+     66
+    ],
+    [
+     "patient",
+     46
+    ],
+    [
+     "men",
+     43
+    ],
+    [
+     "persons",
+     36
+    ],
+    [
+     "participants",
+     27
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "sand flies",
+     5
+    ],
+    [
+     "sand fly",
+     4
+    ],
+    [
+     "birds",
+     3
+    ],
+    [
+     "rat",
+     2
+    ],
+    [
+     "quail",
+     2
+    ],
+    [
+     "woodpeckers",
+     2
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "SV40",
+     1
+    ],
+    [
+     "YJ016",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "lambda ZAP phage",
+     1
+    ],
+    [
+     "phage CTX phi",
+     1
+    ],
+    [
+     "Ascaris spp .",
+     1
+    ],
+    [
+     "Streptococcus Pneumoniae",
+     1
+    ],
+    [
+     "Brown Swiss",
+     1
+    ]
+   ],
+   "false alarm|'human' / 'humans'": [
+    [
+     "Human",
+     6
+    ],
+    [
+     "HUMAN",
+     1
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Sand fly",
+     2
+    ],
+    [
+     "Crithidia luciliae",
+     1
+    ],
+    [
+     "Culex mosquitoes",
+     1
+    ],
+    [
+     "Aedes mosquito",
+     1
+    ],
+    [
+     "Escherichia coli",
+     1
+    ]
+   ],
+   "miss|'human' / 'humans'": [
+    [
+     "human",
+     5
+    ]
+   ],
+   "boundary-only|prediction longer (other)": [
+    [
+     "gold='chick' pred='chick embryo'",
+     1
+    ],
+    [
+     "gold='chick' pred='chick embryos'",
+     1
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Photobacterium profundum SS9' pred='Photobacterium profundum'",
+     4
+    ],
+    [
+     "gold='V . vulnificus CMCP6' pred='V . vulnificus'",
+     4
+    ],
+    [
+     "gold='Photobacterium profundum 3TCK' pred='Photobacterium profundum'",
+     3
+    ],
+    [
+     "gold='Vibrio MED222' pred='Vibrio'",
+     3
+    ],
+    [
+     "gold='Vibrio cholerae 0395' pred='Vibrio cholerae'",
+     2
+    ],
+    [
+     "gold='Vibrio cholerae MO10' pred='Vibrio cholerae'",
+     2
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "C . quiquefasciatusshowed",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "C .",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='cattle' pred='Simmental cattle'",
+     2
+    ],
+    [
+     "gold='cattle' pred='Brown Swiss cattle'",
+     2
+    ],
+    [
+     "gold='rabbits' pred='New Zealand albino rabbits'",
+     1
+    ],
+    [
+     "gold='calves' pred='Simmental calves'",
+     1
+    ],
+    [
+     "gold='nude mice' pred='mice'",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Bovine",
+     1
+    ],
+    [
+     "Drosophila",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "M13",
+     5
+    ],
+    [
+     "M13K07 helper phage",
+     2
+    ],
+    [
+     "murine herpesvirus - 68",
+     1
+    ],
+    [
+     "M13 phage",
+     1
+    ]
+   ]
+  }
+ },
+ "linnaeus|NCBI dictionary v2 rules": {
+  "tp": 1300,
+  "gold": 1433,
+  "cats": {
+   "miss": {
+    "lowercase common name / word": 89,
+    "capitalised binomial (Genus species)": 5,
+    "single capitalised name (genus-like)": 11,
+    "other": 2,
+    "strain / code with digits": 6,
+    "abbreviated binomial (E . coli)": 4
+   },
+   "false alarm": {
+    "lowercase common name / word": 62,
+    "strain / code with digits": 14,
+    "single capitalised name (genus-like)": 12,
+    "person word (patients, people, subjects, ...)": 6,
+    "'human' / 'humans'": 8,
+    "capitalised binomial (Genus species)": 1,
+    "acronym (virus-like: HCV, SIVmac)": 24,
+    "group word / adjective (bacteria, fungal, ...)": 3,
+    "other": 7,
+    "higher taxon (family / order / class)": 1
+   },
+   "boundary-only": {
+    "gold continues with strain / code": 13,
+    "other partial overlap": 2,
+    "gold longer (other)": 1
+   }
+  },
+  "examples": {
+   "miss|lowercase common name / word": [
+    [
+     "calves",
+     26
+    ],
+    [
+     "calf",
+     20
+    ],
+    [
+     "chick",
+     12
+    ],
+    [
+     "cattle",
+     9
+    ],
+    [
+     "yeast",
+     8
+    ],
+    [
+     "flies",
+     4
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "plasmid",
+     17
+    ],
+    [
+     "retrovirus",
+     9
+    ],
+    [
+     "spot",
+     6
+    ],
+    [
+     "ray",
+     6
+    ],
+    [
+     "spots",
+     5
+    ],
+    [
+     "flag",
+     4
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "3A",
+     9
+    ],
+    [
+     "3a",
+     3
+    ],
+    [
+     "Escherichia coli strain BL21 ( DE3 )",
+     1
+    ],
+    [
+     "M13 phage",
+     1
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Fisher",
+     9
+    ],
+    [
+     "Sly",
+     1
+    ],
+    [
+     "Ass",
+     1
+    ],
+    [
+     "Eline",
+     1
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "patient",
+     2
+    ],
+    [
+     "participant",
+     1
+    ],
+    [
+     "Child",
+     1
+    ],
+    [
+     "People",
+     1
+    ],
+    [
+     "person",
+     1
+    ]
+   ],
+   "miss|capitalised binomial (Genus species)": [
+    [
+     "Streptococcus sanguis",
+     1
+    ],
+    [
+     "Salmonella typhimurium",
+     1
+    ],
+    [
+     "Orzzias latipes",
+     1
+    ],
+    [
+     "Paralichthys olivaceous",
+     1
+    ],
+    [
+     "Caenorhabds elegans",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Drosophila",
+     6
+    ],
+    [
+     "Calves",
+     2
+    ],
+    [
+     "Yeast",
+     1
+    ],
+    [
+     "Pileated",
+     1
+    ],
+    [
+     "Haemogogus",
+     1
+    ]
+   ],
+   "false alarm|'human' / 'humans'": [
+    [
+     "Human",
+     6
+    ],
+    [
+     "HUMAN",
+     1
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Crithidia luciliae",
+     1
+    ]
+   ],
+   "false alarm|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "CAT",
+     12
+    ],
+    [
+     "OSCAR",
+     3
+    ],
+    [
+     "KOBAS",
+     3
+    ],
+    [
+     "MV",
+     2
+    ],
+    [
+     "GAG",
+     1
+    ],
+    [
+     "KV",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "Ivory - bill",
+     1
+    ],
+    [
+     "C .",
+     1
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='V . vulnificus CMCP6' pred='V . vulnificus'",
+     4
+    ],
+    [
+     "gold='Vibrio cholerae 0395' pred='Vibrio cholerae'",
+     2
+    ],
+    [
+     "gold='V . vulnificus YJ016' pred='V . vulnificus'",
+     2
+    ],
+    [
+     "gold='bacteriophage M13' pred='bacteriophage'",
+     2
+    ],
+    [
+     "gold='P . profundum SS9' pred='P . profundum'",
+     1
+    ],
+    [
+     "gold='V . cholerae N16961' pred='V . cholerae'",
+     1
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "Vibrio MED222",
+     3
+    ],
+    [
+     "Vibrio splendidus12B01",
+     1
+    ],
+    [
+     "YJ016",
+     1
+    ],
+    [
+     "V . splendiduds 12B01",
+     1
+    ]
+   ],
+   "false alarm|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "bacterium",
+     3
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "V . parahaemoliticus",
+     1
+    ],
+    [
+     "C . quiquefasciatusshowed",
+     1
+    ],
+    [
+     "C . pipens",
+     1
+    ],
+    [
+     "C . tritaeniorhyncus",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "B . D",
+     3
+    ],
+    [
+     "WoLF",
+     1
+    ],
+    [
+     "M . W",
+     1
+    ],
+    [
+     "Streptococcus Pneumoniae",
+     1
+    ],
+    [
+     "kV",
+     1
+    ]
+   ],
+   "false alarm|higher taxon (family / order / class)": [
+    [
+     "Ales",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='nude mice' pred='mice'",
+     2
+    ]
+   ],
+   "boundary-only|gold longer (other)": [
+    [
+     "gold='human cytomegalovirus' pred='human'",
+     1
+    ]
+   ]
+  }
+ },
+ "s800|gpt-6.1-sol zero-shot": {
+  "tp": 632,
+  "gold": 767,
+  "cats": {
+   "boundary-only": {
+    "gold has trailing 'sp . nov .'": 6,
+    "gold continues with strain / code": 22,
+    "prediction longer (other)": 10,
+    "gold longer (other)": 11,
+    "other partial overlap": 11
+   },
+   "false alarm": {
+    "lowercase common name / word": 90,
+    "single capitalised name (genus-like)": 85,
+    "capitalised binomial (Genus species)": 21,
+    "person word (patients, people, subjects, ...)": 2,
+    "acronym (virus-like: HCV, SIVmac)": 16,
+    "other": 20,
+    "strain / code with digits": 5,
+    "abbreviated binomial (E . coli)": 34
+   },
+   "miss": {
+    "strain / code with digits": 46,
+    "lowercase common name / word": 14,
+    "higher taxon (family / order / class)": 1,
+    "group word / adjective (bacteria, fungal, ...)": 1,
+    "acronym (virus-like: HCV, SIVmac)": 11,
+    "other": 2,
+    "single capitalised name (genus-like)": 1,
+    "capitalised binomial (Genus species)": 1,
+    "abbreviated binomial (E . coli)": 1
+   }
+  },
+  "examples": {
+   "boundary-only|gold has trailing 'sp . nov .'": [
+    [
+     "gold='Streptococcus ursoris sp . nov .' pred='Streptococcus ursoris'",
+     2
+    ],
+    [
+     "gold='Nocardioides caricicola sp . nov .' pred='Nocardioides caricicola'",
+     2
+    ],
+    [
+     "gold='Cotterillia bromelicola nov . gen . , nov . spec .' pred='Cotterillia bromelicola'",
+     2
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "mice",
+     9
+    ],
+    [
+     "ants",
+     8
+    ],
+    [
+     "ant",
+     7
+    ],
+    [
+     "horses",
+     5
+    ],
+    [
+     "truffle",
+     4
+    ],
+    [
+     "ticks",
+     3
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Wolbachia",
+     12
+    ],
+    [
+     "Rhizomastix",
+     5
+    ],
+    [
+     "Neurospora",
+     5
+    ],
+    [
+     "Cardinium",
+     5
+    ],
+    [
+     "Larkinella",
+     3
+    ],
+    [
+     "Chlamydomonas",
+     3
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Rhizobium sp . strain LPU83' pred='Rhizobium sp .'",
+     3
+    ],
+    [
+     "gold='E . coli K - 12' pred='E . coli'",
+     2
+    ],
+    [
+     "gold='Streptococcus ratti ATCC 19645' pred='Streptococcus ratti'",
+     1
+    ],
+    [
+     "gold='Methanobacterium veterum MK4 ( T )' pred='Methanobacterium veterum'",
+     1
+    ],
+    [
+     "gold='Nocardioides pyridinolyticus OS4' pred='Nocardioides pyridinolyticus'",
+     1
+    ],
+    [
+     "gold='Nocardioides dokdonensis FR1436' pred='Nocardioides dokdonensis'",
+     1
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "YC6903",
+     8
+    ],
+    [
+     "M2 ( T )",
+     6
+    ],
+    [
+     "M2T2B15",
+     5
+    ],
+    [
+     "6C ( T )",
+     5
+    ],
+    [
+     "LPU83",
+     4
+    ],
+    [
+     "DSM 18155 ( T )",
+     2
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Methanobacterium arcticum",
+     2
+    ],
+    [
+     "Rhizomastix biflagellata",
+     2
+    ],
+    [
+     "Pseudomonas aeruginosa",
+     2
+    ],
+    [
+     "Rudenia leguminana",
+     2
+    ],
+    [
+     "Japanese encephalitis virus",
+     1
+    ],
+    [
+     "Tracheliastes polycolpus",
+     1
+    ]
+   ],
+   "miss|lowercase common name / word": [
+    [
+     "dengue",
+     6
+    ],
+    [
+     "tobacco",
+     3
+    ],
+    [
+     "retroviral",
+     2
+    ],
+    [
+     "betaproteobacterium",
+     1
+    ],
+    [
+     "dengue virus",
+     1
+    ],
+    [
+     "influenza",
+     1
+    ]
+   ],
+   "miss|higher taxon (family / order / class)": [
+    [
+     "Betaproteobacteria",
+     1
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "men",
+     1
+    ],
+    [
+     "man",
+     1
+    ]
+   ],
+   "miss|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "fungal",
+     1
+    ]
+   ],
+   "false alarm|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "HIV",
+     6
+    ],
+    [
+     "PERV",
+     2
+    ],
+    [
+     "WNV",
+     2
+    ],
+    [
+     "JEV",
+     2
+    ],
+    [
+     "MLV",
+     1
+    ],
+    [
+     "WN",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "influenza A",
+     4
+    ],
+    [
+     "Ochromonas sp .",
+     3
+    ],
+    [
+     "Spalangia spp .",
+     2
+    ],
+    [
+     "PERV - A",
+     1
+    ],
+    [
+     "MoMLV",
+     1
+    ],
+    [
+     "PERV - B",
+     1
+    ]
+   ],
+   "boundary-only|prediction longer (other)": [
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 )'",
+     3
+    ],
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 ) virus'",
+     2
+    ],
+    [
+     "gold='PERV' pred='PERV - B'",
+     1
+    ],
+    [
+     "gold='West Nile' pred='West Nile ( WN ) virus'",
+     1
+    ],
+    [
+     "gold='human' pred='human beings'",
+     1
+    ],
+    [
+     "gold='hepatitis A' pred='hepatitis A and E viruses'",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "influenza A H1N1",
+     2
+    ],
+    [
+     "influenza A H1N1 ( 2009 )",
+     1
+    ],
+    [
+     "Influenza A H1N1",
+     1
+    ],
+    [
+     "GII . 4 noroviruses",
+     1
+    ]
+   ],
+   "miss|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "FGSC",
+     5
+    ],
+    [
+     "TGEV",
+     3
+    ],
+    [
+     "VZV",
+     2
+    ],
+    [
+     "HAV",
+     1
+    ]
+   ],
+   "boundary-only|gold longer (other)": [
+    [
+     "gold='Fusarium graminearum species complex' pred='Fusarium graminearum'",
+     2
+    ],
+    [
+     "gold='H1N1pdm viruses' pred='H1N1pdm'",
+     1
+    ],
+    [
+     "gold='WN virus' pred='WN'",
+     1
+    ],
+    [
+     "gold='E . coli B' pred='E . coli'",
+     1
+    ],
+    [
+     "gold='Paraclausilocola constricta n . gen . , n . sp .' pred='Paraclausilocola constricta'",
+     1
+    ],
+    [
+     "gold='Paraclausilocola elongata n . sp .' pred='Paraclausilocola elongata'",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "Hepatitis C virus",
+     1
+    ],
+    [
+     "wSinvictaA",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Dengue",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='pandemic influenza A / H1N1 2009' pred='influenza A / H1N1 2009'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H1N1' pred='influenza A / H1N1'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H3N2 viruses' pred='influenza A / H3N2 viruses'",
+     1
+    ],
+    [
+     "gold='Pandemic influenza A / H1N1 2009 ( A / H1N1pdm ) virus' pred='influenza A / H1N1 2009'",
+     1
+    ],
+    [
+     "gold='Pandemic influenza A / H1N1 2009 ( A / H1N1pdm ) virus' pred='A / H1N1pdm'",
+     1
+    ],
+    [
+     "gold='seasonal A / H1N1' pred='A / H1N1'",
+     1
+    ]
+   ],
+   "miss|capitalised binomial (Genus species)": [
+    [
+     "Chikungunya virus",
+     1
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "E viruses",
+     1
+    ]
+   ],
+   "false alarm|abbreviated binomial (E . coli)": [
+    [
+     "P . penardii",
+     3
+    ],
+    [
+     "T . dvoinosi",
+     3
+    ],
+    [
+     "T . sukuna",
+     3
+    ],
+    [
+     "T . zuze",
+     3
+    ],
+    [
+     "T . solea",
+     3
+    ],
+    [
+     "T . suwako",
+     3
+    ]
+   ]
+  }
+ },
+ "s800|gpt-6.1-sol in-domain k=20": {
+  "tp": 656,
+  "gold": 767,
+  "cats": {
+   "boundary-only": {
+    "gold has trailing 'sp . nov .'": 6,
+    "gold continues with strain / code": 22,
+    "gold longer (other)": 21,
+    "other partial overlap": 17,
+    "prediction longer (other)": 11
+   },
+   "false alarm": {
+    "lowercase common name / word": 95,
+    "single capitalised name (genus-like)": 86,
+    "capitalised binomial (Genus species)": 20,
+    "person word (patients, people, subjects, ...)": 3,
+    "acronym (virus-like: HCV, SIVmac)": 21,
+    "other": 25,
+    "strain / code with digits": 27,
+    "abbreviated binomial (E . coli)": 34
+   },
+   "miss": {
+    "strain / code with digits": 17,
+    "lowercase common name / word": 11,
+    "higher taxon (family / order / class)": 1,
+    "group word / adjective (bacteria, fungal, ...)": 1,
+    "acronym (virus-like: HCV, SIVmac)": 6,
+    "other": 2,
+    "single capitalised name (genus-like)": 1,
+    "capitalised binomial (Genus species)": 1,
+    "abbreviated binomial (E . coli)": 1
+   }
+  },
+  "examples": {
+   "boundary-only|gold has trailing 'sp . nov .'": [
+    [
+     "gold='Streptococcus ursoris sp . nov .' pred='Streptococcus ursoris'",
+     2
+    ],
+    [
+     "gold='Nocardioides caricicola sp . nov .' pred='Nocardioides caricicola'",
+     2
+    ],
+    [
+     "gold='Cotterillia bromelicola nov . gen . , nov . spec .' pred='Cotterillia bromelicola'",
+     2
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "mice",
+     9
+    ],
+    [
+     "ants",
+     7
+    ],
+    [
+     "ant",
+     7
+    ],
+    [
+     "horses",
+     5
+    ],
+    [
+     "truffle",
+     4
+    ],
+    [
+     "ticks",
+     3
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Wolbachia",
+     12
+    ],
+    [
+     "Rhizomastix",
+     5
+    ],
+    [
+     "Neurospora",
+     5
+    ],
+    [
+     "Cardinium",
+     5
+    ],
+    [
+     "Larkinella",
+     3
+    ],
+    [
+     "Chlamydomonas",
+     3
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Rhizobium sp . strain LPU83' pred='Rhizobium sp .'",
+     3
+    ],
+    [
+     "gold='E . coli K - 12' pred='E . coli'",
+     2
+    ],
+    [
+     "gold='Streptococcus ratti ATCC 19645' pred='Streptococcus ratti'",
+     1
+    ],
+    [
+     "gold='Methanobacterium veterum MK4 ( T )' pred='Methanobacterium veterum'",
+     1
+    ],
+    [
+     "gold='Nocardioides pyridinolyticus OS4' pred='Nocardioides pyridinolyticus'",
+     1
+    ],
+    [
+     "gold='Nocardioides dokdonensis FR1436' pred='Nocardioides dokdonensis'",
+     1
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "6C ( T )",
+     3
+    ],
+    [
+     "DSM 18155 ( T )",
+     2
+    ],
+    [
+     "DSM 18570 ( T )",
+     2
+    ],
+    [
+     "NUM 1615 ( T )",
+     1
+    ],
+    [
+     "DSM 863 ( T )",
+     1
+    ],
+    [
+     "DSM 21436 ( T )",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Methanobacterium arcticum",
+     2
+    ],
+    [
+     "Rhizomastix biflagellata",
+     2
+    ],
+    [
+     "Pseudomonas aeruginosa",
+     2
+    ],
+    [
+     "Rudenia leguminana",
+     2
+    ],
+    [
+     "Japanese encephalitis virus",
+     1
+    ],
+    [
+     "Tracheliastes polycolpus",
+     1
+    ]
+   ],
+   "boundary-only|gold longer (other)": [
+    [
+     "gold='M2 ( T )' pred='M2'",
+     6
+    ],
+    [
+     "gold='6C ( T )' pred='6C'",
+     2
+    ],
+    [
+     "gold='H1N1pdm viruses' pred='H1N1pdm'",
+     2
+    ],
+    [
+     "gold='Fusarium graminearum species complex' pred='Fusarium graminearum'",
+     2
+    ],
+    [
+     "gold='H5 viruses' pred='H5'",
+     1
+    ],
+    [
+     "gold='human influenza virus' pred='human'",
+     1
+    ]
+   ],
+   "miss|lowercase common name / word": [
+    [
+     "dengue",
+     6
+    ],
+    [
+     "retroviral",
+     2
+    ],
+    [
+     "betaproteobacterium",
+     1
+    ],
+    [
+     "transmissible gastroenteritis virus",
+     1
+    ],
+    [
+     "influenza",
+     1
+    ]
+   ],
+   "miss|higher taxon (family / order / class)": [
+    [
+     "Betaproteobacteria",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='YC6903' pred='Strain YC6903'",
+     1
+    ],
+    [
+     "gold='tropical japonica rice' pred='japonica rice'",
+     1
+    ],
+    [
+     "gold='Rhizobium sp . strain LPU83' pred='LPU83'",
+     1
+    ],
+    [
+     "gold='pandemic influenza A / H1N1 2009' pred='influenza A / H1N1 2009'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H1N1' pred='influenza A / H1N1'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H3N2 viruses' pred='influenza A / H3N2'",
+     1
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "men",
+     1
+    ],
+    [
+     "man",
+     1
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "miss|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "fungal",
+     1
+    ]
+   ],
+   "false alarm|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "HIV",
+     6
+    ],
+    [
+     "PAK",
+     5
+    ],
+    [
+     "PERV",
+     2
+    ],
+    [
+     "WN",
+     2
+    ],
+    [
+     "WNV",
+     2
+    ],
+    [
+     "JEV",
+     2
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "influenza A",
+     4
+    ],
+    [
+     "Ochromonas sp .",
+     3
+    ],
+    [
+     "Metaracoelophrya sp .",
+     2
+    ],
+    [
+     "PERV - A",
+     1
+    ],
+    [
+     "MoMLV",
+     1
+    ],
+    [
+     "PERV - B",
+     1
+    ]
+   ],
+   "boundary-only|prediction longer (other)": [
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 )'",
+     3
+    ],
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 ) virus'",
+     2
+    ],
+    [
+     "gold='PERV' pred='PERV - B'",
+     1
+    ],
+    [
+     "gold='West Nile' pred='West Nile ( WN ) virus'",
+     1
+    ],
+    [
+     "gold='E . tasmaniensis' pred='E . tasmaniensis phage'",
+     1
+    ],
+    [
+     "gold='human' pred='human beings'",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "PAO1",
+     6
+    ],
+    [
+     "GII . 4",
+     3
+    ],
+    [
+     "influenza A H1N1 ( 2009 )",
+     2
+    ],
+    [
+     "BS366",
+     2
+    ],
+    [
+     "Influenza A H1N1",
+     1
+    ],
+    [
+     "influenza A H1N1",
+     1
+    ]
+   ],
+   "miss|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "FGSC",
+     3
+    ],
+    [
+     "VZV",
+     2
+    ],
+    [
+     "TGEV",
+     1
+    ]
+   ],
+   "miss|other": [
+    [
+     "Hepatitis C virus",
+     1
+    ],
+    [
+     "wSinvictaA",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Dengue",
+     1
+    ]
+   ],
+   "miss|capitalised binomial (Genus species)": [
+    [
+     "Chikungunya virus",
+     1
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "E viruses",
+     1
+    ]
+   ],
+   "false alarm|abbreviated binomial (E . coli)": [
+    [
+     "P . penardii",
+     3
+    ],
+    [
+     "T . dvoinosi",
+     3
+    ],
+    [
+     "T . sukuna",
+     3
+    ],
+    [
+     "T . zuze",
+     3
+    ],
+    [
+     "T . solea",
+     3
+    ],
+    [
+     "T . suwako",
+     3
+    ]
+   ]
+  }
+ },
+ "s800|deepseek-v4-pro zero-shot": {
+  "tp": 628,
+  "gold": 767,
+  "cats": {
+   "boundary-only": {
+    "gold has trailing 'sp . nov .'": 6,
+    "gold continues with strain / code": 22,
+    "prediction longer (other)": 14,
+    "other partial overlap": 13,
+    "gold longer (other)": 9
+   },
+   "false alarm": {
+    "lowercase common name / word": 111,
+    "single capitalised name (genus-like)": 80,
+    "capitalised binomial (Genus species)": 20,
+    "acronym (virus-like: HCV, SIVmac)": 16,
+    "other": 28,
+    "strain / code with digits": 11,
+    "person word (patients, people, subjects, ...)": 1,
+    "abbreviated binomial (E . coli)": 33
+   },
+   "miss": {
+    "strain / code with digits": 49,
+    "lowercase common name / word": 15,
+    "higher taxon (family / order / class)": 1,
+    "group word / adjective (bacteria, fungal, ...)": 1,
+    "single capitalised name (genus-like)": 1,
+    "'human' / 'humans'": 2,
+    "abbreviated binomial (E . coli)": 1,
+    "other": 3,
+    "acronym (virus-like: HCV, SIVmac)": 5
+   }
+  },
+  "examples": {
+   "boundary-only|gold has trailing 'sp . nov .'": [
+    [
+     "gold='Streptococcus ursoris sp . nov .' pred='Streptococcus ursoris'",
+     2
+    ],
+    [
+     "gold='Nocardioides caricicola sp . nov .' pred='Nocardioides caricicola'",
+     2
+    ],
+    [
+     "gold='Cotterillia bromelicola nov . gen . , nov . spec .' pred='Cotterillia bromelicola'",
+     2
+    ]
+   ],
+   "false alarm|lowercase common name / word": [
+    [
+     "ant",
+     9
+    ],
+    [
+     "mice",
+     8
+    ],
+    [
+     "ants",
+     7
+    ],
+    [
+     "ticks",
+     5
+    ],
+    [
+     "horses",
+     5
+    ],
+    [
+     "truffle",
+     4
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Wolbachia",
+     12
+    ],
+    [
+     "Rhizomastix",
+     5
+    ],
+    [
+     "Neurospora",
+     5
+    ],
+    [
+     "Cardinium",
+     5
+    ],
+    [
+     "Larkinella",
+     3
+    ],
+    [
+     "Chlamydomonas",
+     3
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Rhizobium sp . strain LPU83' pred='Rhizobium sp .'",
+     3
+    ],
+    [
+     "gold='E . coli K - 12' pred='E . coli'",
+     2
+    ],
+    [
+     "gold='Streptococcus ratti ATCC 19645' pred='Streptococcus ratti'",
+     1
+    ],
+    [
+     "gold='Methanobacterium veterum MK4 ( T )' pred='Methanobacterium veterum'",
+     1
+    ],
+    [
+     "gold='Nocardioides pyridinolyticus OS4' pred='Nocardioides pyridinolyticus'",
+     1
+    ],
+    [
+     "gold='Nocardioides dokdonensis FR1436' pred='Nocardioides dokdonensis'",
+     1
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "YC6903",
+     8
+    ],
+    [
+     "M2 ( T )",
+     6
+    ],
+    [
+     "M2T2B15",
+     5
+    ],
+    [
+     "6C ( T )",
+     5
+    ],
+    [
+     "LPU83",
+     4
+    ],
+    [
+     "DSM 18155 ( T )",
+     2
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Methanobacterium arcticum",
+     2
+    ],
+    [
+     "Rhizomastix biflagellata",
+     2
+    ],
+    [
+     "Pseudomonas aeruginosa",
+     2
+    ],
+    [
+     "Rudenia leguminana",
+     2
+    ],
+    [
+     "Japanese encephalitis virus",
+     1
+    ],
+    [
+     "Tracheliastes polycolpus",
+     1
+    ]
+   ],
+   "miss|lowercase common name / word": [
+    [
+     "dengue",
+     6
+    ],
+    [
+     "tobacco",
+     3
+    ],
+    [
+     "retroviral",
+     2
+    ],
+    [
+     "influenza viruses",
+     2
+    ],
+    [
+     "betaproteobacterium",
+     1
+    ],
+    [
+     "influenza",
+     1
+    ]
+   ],
+   "miss|higher taxon (family / order / class)": [
+    [
+     "Betaproteobacteria",
+     1
+    ]
+   ],
+   "boundary-only|prediction longer (other)": [
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 )'",
+     3
+    ],
+    [
+     "gold='broccoli' pred='broccoli plants'",
+     2
+    ],
+    [
+     "gold='influenza A H1N1' pred='influenza A H1N1 ( 2009 ) virus'",
+     2
+    ],
+    [
+     "gold='PERV' pred='PERV - B'",
+     1
+    ],
+    [
+     "gold='West Nile' pred='West Nile ( WN ) virus'",
+     1
+    ],
+    [
+     "gold='Zea mays' pred='Zea mays L .'",
+     1
+    ]
+   ],
+   "miss|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "fungal",
+     1
+    ]
+   ],
+   "false alarm|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "HIV",
+     6
+    ],
+    [
+     "PERV",
+     2
+    ],
+    [
+     "WN",
+     2
+    ],
+    [
+     "WNV",
+     2
+    ],
+    [
+     "JEV",
+     2
+    ],
+    [
+     "MLV",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "influenza A",
+     4
+    ],
+    [
+     "Ochromonas sp .",
+     3
+    ],
+    [
+     "PERV - A",
+     2
+    ],
+    [
+     "Metaracoelophrya sp .",
+     2
+    ],
+    [
+     "Peridiniopsis spp .",
+     2
+    ],
+    [
+     "Spalangia spp .",
+     2
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='tropical japonica rice' pred='rice'",
+     1
+    ],
+    [
+     "gold='pandemic influenza A / H1N1 2009' pred='influenza A / H1N1 2009'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H1N1' pred='influenza A / H1N1'",
+     1
+    ],
+    [
+     "gold='seasonal influenza A / H3N2 viruses' pred='influenza A / H3N2 viruses'",
+     1
+    ],
+    [
+     "gold='Pandemic influenza A / H1N1 2009 ( A / H1N1pdm ) virus' pred='influenza A / H1N1 2009'",
+     1
+    ],
+    [
+     "gold='Pandemic influenza A / H1N1 2009 ( A / H1N1pdm ) virus' pred='A / H1N1pdm'",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "GII . 4",
+     5
+    ],
+    [
+     "influenza A H1N1 ( 2009 )",
+     3
+    ],
+    [
+     "Influenza A H1N1",
+     1
+    ],
+    [
+     "GII . 4 - 2006",
+     1
+    ],
+    [
+     "GII . 4 noroviruses",
+     1
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Dengue",
+     1
+    ]
+   ],
+   "boundary-only|gold longer (other)": [
+    [
+     "gold='Fusarium graminearum species complex' pred='Fusarium graminearum'",
+     2
+    ],
+    [
+     "gold='E . coli B' pred='E . coli'",
+     1
+    ],
+    [
+     "gold='Paraclausilocola constricta n . gen . , n . sp .' pred='Paraclausilocola constricta'",
+     1
+    ],
+    [
+     "gold='Paraclausilocola elongata n . sp .' pred='Paraclausilocola elongata'",
+     1
+    ],
+    [
+     "gold='Parus major L .' pred='Parus major'",
+     1
+    ],
+    [
+     "gold='rice blast pathogen' pred='rice'",
+     1
+    ]
+   ],
+   "miss|'human' / 'humans'": [
+    [
+     "human",
+     2
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "man",
+     1
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "E viruses",
+     1
+    ]
+   ],
+   "false alarm|abbreviated binomial (E . coli)": [
+    [
+     "P . penardii",
+     3
+    ],
+    [
+     "T . dvoinosi",
+     3
+    ],
+    [
+     "T . sukuna",
+     3
+    ],
+    [
+     "T . solea",
+     3
+    ],
+    [
+     "T . suwako",
+     3
+    ],
+    [
+     "T . fulgora",
+     3
+    ]
+   ],
+   "miss|other": [
+    [
+     "wSinvictaA",
+     3
+    ]
+   ],
+   "miss|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "FGSC",
+     5
+    ]
+   ]
+  }
+ },
+ "s800|NCBI dictionary v2 rules": {
+  "tp": 497,
+  "gold": 767,
+  "cats": {
+   "false alarm": {
+    "lowercase common name / word": 60,
+    "other": 13,
+    "group word / adjective (bacteria, fungal, ...)": 8,
+    "person word (patients, people, subjects, ...)": 23,
+    "single capitalised name (genus-like)": 5,
+    "strain / code with digits": 6,
+    "acronym (virus-like: HCV, SIVmac)": 7,
+    "capitalised binomial (Genus species)": 15,
+    "abbreviated binomial (E . coli)": 32
+   },
+   "boundary-only": {
+    "gold continues with strain / code": 22,
+    "prediction longer (other)": 6,
+    "other partial overlap": 24,
+    "gold has trailing 'sp . nov .'": 2,
+    "gold longer (other)": 15
+   },
+   "miss": {
+    "strain / code with digits": 65,
+    "lowercase common name / word": 42,
+    "higher taxon (family / order / class)": 1,
+    "capitalised binomial (Genus species)": 11,
+    "group word / adjective (bacteria, fungal, ...)": 1,
+    "acronym (virus-like: HCV, SIVmac)": 50,
+    "other": 26,
+    "single capitalised name (genus-like)": 8,
+    "abbreviated binomial (E . coli)": 1
+   }
+  },
+  "examples": {
+   "false alarm|lowercase common name / word": [
+    [
+     "mice",
+     9
+    ],
+    [
+     "horses",
+     5
+    ],
+    [
+     "equine",
+     4
+    ],
+    [
+     "plasmid",
+     3
+    ],
+    [
+     "mates",
+     3
+    ],
+    [
+     "bears",
+     2
+    ]
+   ],
+   "boundary-only|gold continues with strain / code": [
+    [
+     "gold='Rhizobium sp . strain LPU83' pred='Rhizobium sp .'",
+     3
+    ],
+    [
+     "gold='human immunodeficiency virus type 1' pred='human immunodeficiency virus'",
+     2
+    ],
+    [
+     "gold='coxsackievirus B3' pred='coxsackievirus'",
+     2
+    ],
+    [
+     "gold='E . coli K - 12' pred='E . coli'",
+     2
+    ],
+    [
+     "gold='Streptococcus ratti ATCC 19645' pred='Streptococcus ratti'",
+     1
+    ],
+    [
+     "gold='Methanobacterium veterum MK4 ( T )' pred='Methanobacterium veterum'",
+     1
+    ]
+   ],
+   "miss|strain / code with digits": [
+    [
+     "YC6903",
+     8
+    ],
+    [
+     "M2 ( T )",
+     6
+    ],
+    [
+     "M2T2B15",
+     5
+    ],
+    [
+     "6C ( T )",
+     5
+    ],
+    [
+     "HSV - 1",
+     5
+    ],
+    [
+     "LPU83",
+     4
+    ]
+   ],
+   "boundary-only|prediction longer (other)": [
+    [
+     "gold='Larkinella bovis' pred='Larkinella bovis sp . nov .'",
+     2
+    ],
+    [
+     "gold='Thiomonas islandica' pred='Thiomonas islandica sp . nov .'",
+     2
+    ],
+    [
+     "gold='H1N1' pred='H1N1 subtype'",
+     1
+    ],
+    [
+     "gold='corn' pred='corn leafhopper'",
+     1
+    ]
+   ],
+   "false alarm|other": [
+    [
+     "Ochromonas sp .",
+     3
+    ],
+    [
+     "Methanobacterium arcticum sp . nov .",
+     2
+    ],
+    [
+     "Rhizomastix biflagellata sp . nov .",
+     2
+    ],
+    [
+     "Metaracoelophrya sp .",
+     2
+    ],
+    [
+     "Metaradiophrya sp .",
+     1
+    ],
+    [
+     "Cochylis sp .",
+     1
+    ]
+   ],
+   "miss|lowercase common name / word": [
+    [
+     "dengue",
+     6
+    ],
+    [
+     "steelhead",
+     3
+    ],
+    [
+     "fire ant",
+     3
+    ],
+    [
+     "retroviral",
+     2
+    ],
+    [
+     "hens",
+     2
+    ],
+    [
+     "dengue virus",
+     2
+    ]
+   ],
+   "false alarm|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "bacterium",
+     8
+    ]
+   ],
+   "miss|higher taxon (family / order / class)": [
+    [
+     "Betaproteobacteria",
+     1
+    ]
+   ],
+   "false alarm|person word (patients, people, subjects, ...)": [
+    [
+     "patients",
+     10
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "infants",
+     3
+    ],
+    [
+     "patient",
+     2
+    ],
+    [
+     "person",
+     2
+    ],
+    [
+     "men",
+     1
+    ]
+   ],
+   "false alarm|single capitalised name (genus-like)": [
+    [
+     "Rice",
+     2
+    ],
+    [
+     "Chagas",
+     1
+    ],
+    [
+     "Baculovirus",
+     1
+    ],
+    [
+     "Tobacco",
+     1
+    ]
+   ],
+   "miss|capitalised binomial (Genus species)": [
+    [
+     "Borrelia burgdorferi",
+     3
+    ],
+    [
+     "Porcine endogenous retroviruses",
+     1
+    ],
+    [
+     "Leucena leucocephala",
+     1
+    ],
+    [
+     "Sinorhizobium meliloti",
+     1
+    ],
+    [
+     "Japanese encephalitis virus",
+     1
+    ],
+    [
+     "Arctic springtail",
+     1
+    ]
+   ],
+   "miss|group word / adjective (bacteria, fungal, ...)": [
+    [
+     "fungal",
+     1
+    ]
+   ],
+   "boundary-only|other partial overlap": [
+    [
+     "gold='influenza A H1N1' pred='H1N1'",
+     5
+    ],
+    [
+     "gold='Perigord black truffle' pred='black truffle'",
+     1
+    ],
+    [
+     "gold='porcine endogenous retrovirus' pred='retrovirus'",
+     1
+    ],
+    [
+     "gold='Asian rice' pred='rice'",
+     1
+    ],
+    [
+     "gold='tropical japonica rice' pred='rice'",
+     1
+    ],
+    [
+     "gold='pandemic influenza A / H1N1 2009' pred='H1N1'",
+     1
+    ]
+   ],
+   "false alarm|strain / code with digits": [
+    [
+     "H1N1",
+     4
+    ],
+    [
+     "187",
+     1
+    ],
+    [
+     "plasmid RP4",
+     1
+    ]
+   ],
+   "miss|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "VZV",
+     8
+    ],
+    [
+     "HAV",
+     8
+    ],
+    [
+     "KSHV",
+     7
+    ],
+    [
+     "VSV",
+     5
+    ],
+    [
+     "FGSC",
+     5
+    ],
+    [
+     "PRV",
+     4
+    ]
+   ],
+   "miss|other": [
+    [
+     "influenza A virus",
+     5
+    ],
+    [
+     "influenza A viruses",
+     4
+    ],
+    [
+     "hepatitis A virus",
+     3
+    ],
+    [
+     "wSinvictaA",
+     3
+    ],
+    [
+     "PERV - B",
+     2
+    ],
+    [
+     "Kaposi ' s sarcoma - associated herpesvirus",
+     2
+    ]
+   ],
+   "boundary-only|gold has trailing 'sp . nov .'": [
+    [
+     "gold='Cotterillia bromelicola nov . gen . , nov . spec .' pred='Cotterillia bromelicola'",
+     2
+    ]
+   ],
+   "miss|single capitalised name (genus-like)": [
+    [
+     "Cotterillia",
+     4
+    ],
+    [
+     "Dengue",
+     1
+    ],
+    [
+     "Arabidopsis",
+     1
+    ],
+    [
+     "Yeast",
+     1
+    ],
+    [
+     "Fusariumboothii",
+     1
+    ]
+   ],
+   "false alarm|acronym (virus-like: HCV, SIVmac)": [
+    [
+     "HIV",
+     6
+    ],
+    [
+     "DAB",
+     1
+    ]
+   ],
+   "boundary-only|gold longer (other)": [
+    [
+     "gold='Fusarium graminearum species complex' pred='Fusarium graminearum'",
+     2
+    ],
+    [
+     "gold='silkworm moth' pred='silkworm'",
+     2
+    ],
+    [
+     "gold='human influenza virus A' pred='human'",
+     1
+    ],
+    [
+     "gold='human influenza virus' pred='human'",
+     1
+    ],
+    [
+     "gold='E . coli B' pred='E . coli'",
+     1
+    ],
+    [
+     "gold='C . fetus subsp . venerealis' pred='C . fetus'",
+     1
+    ]
+   ],
+   "false alarm|capitalised binomial (Genus species)": [
+    [
+     "Pseudomonas aeruginosa",
+     2
+    ],
+    [
+     "Rudenia leguminana",
+     2
+    ],
+    [
+     "Tracheliastes polycolpus",
+     1
+    ],
+    [
+     "Escherichia coli",
+     1
+    ],
+    [
+     "Amorbia concavana",
+     1
+    ],
+    [
+     "Platynota rostrana",
+     1
+    ]
+   ],
+   "miss|abbreviated binomial (E . coli)": [
+    [
+     "E viruses",
+     1
+    ]
+   ],
+   "false alarm|abbreviated binomial (E . coli)": [
+    [
+     "P . penardii",
+     4
+    ],
+    [
+     "T . dvoinosi",
+     3
+    ],
+    [
+     "T . sukuna",
+     3
+    ],
+    [
+     "T . zuze",
+     3
+    ],
+    [
+     "T . solea",
+     3
+    ],
+    [
+     "T . suwako",
+     3
+    ]
+   ]
+  }
+ }
+}

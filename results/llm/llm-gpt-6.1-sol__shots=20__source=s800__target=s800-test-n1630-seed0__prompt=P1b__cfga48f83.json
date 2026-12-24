@@ -1,0 +1,42 @@
+{
+ "model_config": "openai/gpt-6.1-sol/T=None/max=2048/[('reasoning_effort', 'low')]",
+ "date": "2026-12-20",
+ "status": "ok",
+ "stats": {
+  "n": 1630,
+  "api_calls": 1533,
+  "format_failures": 0,
+  "unmatched_mentions": 1,
+  "input_tokens": 1833352,
+  "cached_tokens": 0,
+  "output_tokens": 14698,
+  "cost_usd": 3.8136839999999976,
+  "new_cost_usd": 3.597180000000008,
+  "new_input_tokens": 1727040,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 14310
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.6283524904214559,
+   "recall": 0.8552803129074316,
+   "f1": 0.7244616234124792,
+   "n_pred": 1044,
+   "n_gold": 767
+  },
+  "seen": {
+   "precision": 0.8031746031746032,
+   "recall": 0.937037037037037,
+   "f1": 0.864957264957265,
+   "n_pred": 315,
+   "n_gold": 270
+  },
+  "unseen": {
+   "precision": 0.5528120713305898,
+   "recall": 0.8108651911468813,
+   "f1": 0.6574225122349103,
+   "n_pred": 729,
+   "n_gold": 497
+  }
+ }
+}

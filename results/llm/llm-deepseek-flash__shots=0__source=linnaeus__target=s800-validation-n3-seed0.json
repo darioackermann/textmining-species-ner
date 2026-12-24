@@ -1,0 +1,42 @@
+{
+ "model_config": "deepseek/deepseek-flash/T=0.0/[]",
+ "date": "2026-12-20",
+ "status": "ok",
+ "stats": {
+  "n": 3,
+  "api_calls": 3,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 355,
+  "cached_tokens": 0,
+  "output_tokens": 229,
+  "cost_usd": 0.0003813,
+  "new_cost_usd": 0.0003813,
+  "new_input_tokens": 355,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 229
+ },
+ "metrics": {
+  "all": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  },
+  "seen": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  },
+  "unseen": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  }
+ }
+}

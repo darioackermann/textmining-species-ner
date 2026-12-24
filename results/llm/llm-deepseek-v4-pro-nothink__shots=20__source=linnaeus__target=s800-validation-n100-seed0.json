@@ -1,0 +1,42 @@
+{
+ "model_config": "deepseek/deepseek-v4-pro/T=0.0/max=8192/[('extra_body', {'thinking': {'type': 'disabled'}})]",
+ "date": "2026-12-20",
+ "status": "ok (thinking disabled; superseded by effort-low config, kept for the token ledger and as an ablation)",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 2,
+  "unmatched_mentions": 221,
+  "input_tokens": 97019,
+  "cached_tokens": 89600,
+  "output_tokens": 1969,
+  "cost_usd": 0.021532720000000005,
+  "new_cost_usd": 0.021121584000000002,
+  "new_input_tokens": 93255,
+  "new_cached_tokens": 86016,
+  "new_output_tokens": 1965
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.46808510638297873,
+   "recall": 0.5789473684210527,
+   "f1": 0.5176470588235293,
+   "n_pred": 47,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 0.7272727272727273,
+   "recall": 0.8888888888888888,
+   "f1": 0.7999999999999999,
+   "n_pred": 11,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.3888888888888889,
+   "recall": 0.4827586206896552,
+   "f1": 0.43076923076923074,
+   "n_pred": 36,
+   "n_gold": 29
+  }
+ }
+}

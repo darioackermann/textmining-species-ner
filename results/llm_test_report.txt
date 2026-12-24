@@ -1,0 +1,45 @@
+FINAL TEST RESULTS, LLMs, prompt P1b (strict F1 [95% CI] | canonical | overlap | P | R | seen F1 | unseen F1 | boundary/FP/FN)
+gpt-6.1-sol     zero-shot L   0.714 [0.685-0.740] | 0.714 | 0.746 | P 0.834 R 0.624 | seen 0.658 | unseen 0.799 | 40/138/499
+gpt-6.1-sol     zero-shot S   0.730 [0.696-0.762] | 0.744 | 0.798 | P 0.655 R 0.824 | seen 0.878 | unseen 0.658 | 60/273/77
+gpt-6.1-sol     L->L k=20     0.880 [0.860-0.896] | 0.880 | 0.903 | P 0.821 R 0.949 | seen 0.963 | unseen 0.736 | 35/262/38
+gpt-6.1-sol     S->S k=20     0.724 [0.695-0.755] | 0.738 | 0.807 | P 0.628 R 0.855 | seen 0.882 | unseen 0.652 | 77/311/40
+gpt-6.1-sol     L->S k=20     0.719 [0.689-0.752] | 0.732 | 0.782 | P 0.636 R 0.827 | seen 0.830 | unseen 0.691 | 57/306/78
+gpt-6.1-sol     S->L k=20     0.744 [0.716-0.768] | 0.744 | 0.778 | P 0.822 R 0.680 | seen 0.937 | unseen 0.667 | 44/167/415
+deepseek-v4-pro zero-shot L   0.707 [0.679-0.733] | 0.707 | 0.741 | P 0.839 R 0.611 | seen 0.639 | unseen 0.812 | 42/126/516
+deepseek-v4-pro zero-shot S   0.714 [0.682-0.743] | 0.728 | 0.786 | P 0.633 R 0.819 | seen 0.877 | unseen 0.636 | 64/300/77
+deepseek-v4-pro L->L k=20     0.857 [0.837-0.875] | 0.857 | 0.887 | P 0.833 R 0.881 | seen 0.912 | unseen 0.758 | 45/208/125
+deepseek-v4-pro S->S k=20     0.715 [0.685-0.750] | 0.729 | 0.799 | P 0.629 R 0.829 | seen 0.873 | unseen 0.641 | 76/299/58
+deepseek-v4-pro L->S k=20     0.711 [0.677-0.740] | 0.724 | 0.776 | P 0.625 R 0.824 | seen 0.837 | unseen 0.680 | 59/321/78
+deepseek-v4-pro S->L k=20     0.680 [0.649-0.710] | 0.680 | 0.718 | P 0.821 R 0.581 | seen 0.915 | unseen 0.580 | 46/135/555
+
+PAIRED: few-shot minus zero-shot (strict F1 difference [95% CI])
+  gpt-6.1-sol     L->L k=20   +0.166 [+0.145, +0.188]
+  gpt-6.1-sol     S->S k=20   -0.005 [-0.019, +0.005]
+  gpt-6.1-sol     L->S k=20   -0.011 [-0.021, -0.002]
+  gpt-6.1-sol     S->L k=20   +0.030 [+0.016, +0.047]
+  deepseek-v4-pro L->L k=20   +0.150 [+0.126, +0.174]
+  deepseek-v4-pro S->S k=20   +0.001 [-0.023, +0.017]
+  deepseek-v4-pro L->S k=20   -0.004 [-0.013, +0.007]
+  deepseek-v4-pro S->L k=20   -0.026 [-0.042, -0.013]
+
+PAIRED: deepseek-v4-pro minus gpt-6.1-sol (strict F1)
+  zero-shot L   -0.007 [-0.021, +0.007]
+  zero-shot S   -0.016 [-0.029, -0.005]
+  L->L k=20     -0.024 [-0.038, -0.012]
+  S->S k=20     -0.009 [-0.030, +0.009]
+  L->S k=20     -0.008 [-0.021, +0.003]
+  S->L k=20     -0.064 [-0.082, -0.047]
+
+PAIRED: best LLM configuration per target minus dictionary (strict F1)
+  linnaeus gpt-6.1-sol     L->L k=20     vs ncbi-rules      -0.009 [-0.028, +0.008]
+  linnaeus deepseek-v4-pro L->L k=20     vs ncbi-rules      -0.033 [-0.053, -0.014]
+  linnaeus gpt-6.1-sol     L->L k=20     vs ncbi-v2-rules   -0.020 [-0.039, -0.002]
+  linnaeus deepseek-v4-pro L->L k=20     vs ncbi-v2-rules   -0.044 [-0.066, -0.024]
+  linnaeus gpt-6.1-sol     L->L k=20     vs ncbi-v2-hybrid  -0.064 [-0.079, -0.048]
+  linnaeus deepseek-v4-pro L->L k=20     vs ncbi-v2-hybrid  -0.088 [-0.107, -0.072]
+  s800     gpt-6.1-sol     zero-shot S   vs ncbi-rules      +0.090 [+0.057, +0.120]
+  s800     deepseek-v4-pro S->S k=20     vs ncbi-rules      +0.075 [+0.041, +0.110]
+  s800     gpt-6.1-sol     zero-shot S   vs ncbi-v2-rules   +0.068 [+0.035, +0.096]
+  s800     deepseek-v4-pro S->S k=20     vs ncbi-v2-rules   +0.054 [+0.018, +0.089]
+  s800     gpt-6.1-sol     zero-shot S   vs ncbi-v2-hybrid  +0.033 [+0.002, +0.062]
+  s800     deepseek-v4-pro S->S k=20     vs ncbi-v2-hybrid  +0.019 [-0.015, +0.050]

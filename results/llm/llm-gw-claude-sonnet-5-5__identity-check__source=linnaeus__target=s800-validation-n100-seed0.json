@@ -1,0 +1,42 @@
+{
+ "model_config": "anthropic-gw/claude-sonnet-5-5/effort=low/T=None/max=1024",
+ "date": "2026-12-20",
+ "status": "ok (identity check)",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 1,
+  "unmatched_mentions": 0,
+  "input_tokens": 9792,
+  "cached_tokens": 0,
+  "output_tokens": 953,
+  "cost_usd": 0.029114000000000004,
+  "new_cost_usd": 0.028474000000000003,
+  "new_input_tokens": 9552,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 937
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.5555555555555556,
+   "recall": 0.7894736842105263,
+   "f1": 0.6521739130434783,
+   "n_pred": 54,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 1.0,
+   "recall": 0.4444444444444444,
+   "f1": 0.6153846153846153,
+   "n_pred": 4,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.52,
+   "recall": 0.896551724137931,
+   "f1": 0.6582278481012658,
+   "n_pred": 50,
+   "n_gold": 29
+  }
+ }
+}

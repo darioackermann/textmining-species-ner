@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-20",
+ "note": "Hand-run `claude -p` probes (1 sentence each) used to design the CLI backend; usage copied from the CLI's JSON output.",
+ "probes": [
+  {
+   "model": "claude-cli/claude-haiku-4-5",
+   "tag": "probe1 thinking on",
+   "calls": 1,
+   "input": 573,
+   "output": 757,
+   "cost": 0.004358
+  },
+  {
+   "model": "claude-cli/claude-haiku-4-5",
+   "tag": "probe2 thinking off",
+   "calls": 1,
+   "input": 543,
+   "output": 23,
+   "cost": 0.000658
+  },
+  {
+   "model": "claude-cli/claude-haiku-5-5",
+   "tag": "probe3 effort low, thinking off",
+   "calls": 1,
+   "input": 2,
+   "output": 13,
+   "cost": 0.0001387,
+   "note": "input undercounted: only non-cached input_tokens was captured (~540 more were likely cache reads)"
+  }
+ ]
+}

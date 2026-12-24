@@ -1,0 +1,42 @@
+{
+ "model_config": "deepseek/deepseek-v4-pro/T=0.0/[]",
+ "date": "2026-12-20",
+ "status": "superseded: max_tokens=2048 truncated 4/100 answers (kept for token ledger only)",
+ "stats": {
+  "n": 100,
+  "api_calls": 93,
+  "format_failures": 4,
+  "unmatched_mentions": 0,
+  "input_tokens": 16619,
+  "cached_tokens": 12672,
+  "output_tokens": 32055,
+  "cost_usd": 0.13270540800000005,
+  "new_cost_usd": 0.129452136,
+  "new_input_tokens": 15557,
+  "new_cached_tokens": 11904,
+  "new_output_tokens": 31340
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.717948717948718,
+   "recall": 0.7368421052631579,
+   "f1": 0.7272727272727273,
+   "n_pred": 39,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 1.0,
+   "recall": 0.7777777777777778,
+   "f1": 0.8750000000000001,
+   "n_pred": 7,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.65625,
+   "recall": 0.7241379310344828,
+   "f1": 0.6885245901639345,
+   "n_pred": 32,
+   "n_gold": 29
+  }
+ }
+}

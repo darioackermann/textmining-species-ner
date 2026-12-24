@@ -1,0 +1,38 @@
+{
+ "model_config": "echo",
+ "date": "2026-12-20",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 9778,
+  "cached_tokens": 0,
+  "output_tokens": 200,
+  "cost_usd": 0.0,
+  "new_cost_usd": 0.0
+ },
+ "metrics": {
+  "all": {
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "n_pred": 0,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "n_pred": 0,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "n_pred": 0,
+   "n_gold": 29
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model_config": "deepseek/deepseek-v4-pro/T=0.0/max=8192/[('extra_body', {'thinking': {'type': 'disabled'}})]",
+ "date": "2026-12-20",
+ "status": "reconstructed from console output (original file overwritten by a later run): P=.471 R=.842 F1=.604, gold=38, pred=68",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 8719,
+  "cached_tokens": 0,
+  "output_tokens": 753,
+  "cost_usd": 0.0145,
+  "new_cost_usd": 0.0141,
+  "new_input_tokens": 8487,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 733
+ },
+ "metrics": null
+}

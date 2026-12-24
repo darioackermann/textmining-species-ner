@@ -1,0 +1,59 @@
+
+STRICT entity F1 on TEST (headline), 95% bootstrap CI
+method                                          L->L                  S->S                  L->S                  S->L
+train-lookup                       0.793 [0.77-0.81]     0.302 [0.27-0.34]     0.295 [0.26-0.34]     0.181 [0.16-0.20]
+NCBI basic                         0.441 [0.41-0.47]     0.505 [0.47-0.54]     0.505 [0.47-0.54]     0.441 [0.41-0.47]
+NCBI rules (v1)                    0.889 [0.88-0.90]     0.640 [0.60-0.67]     0.640 [0.60-0.67]     0.889 [0.88-0.90]
+NCBI rules+pruning (v1)            0.922 [0.91-0.93]     0.666 [0.63-0.70]     0.654 [0.62-0.68]     0.755 [0.73-0.78]
+NCBI rules (v2, post-hoc)          0.901 [0.89-0.91]     0.662 [0.63-0.70]     0.662 [0.63-0.70]     0.901 [0.89-0.91]
+v2 + pruning                       0.923 [0.91-0.93]     0.666 [0.63-0.70]     0.654 [0.62-0.68]     0.755 [0.73-0.78]
+v2 hybrid (+train mentions)        0.944 [0.93-0.95]     0.697 [0.66-0.73]     0.676 [0.64-0.71]     0.756 [0.74-0.78]
+
+CANONICAL F1
+method                                          L->L                  S->S                  L->S                  S->L
+train-lookup                                   0.793                 0.305                 0.297                 0.181
+NCBI basic                                     0.441                 0.515                 0.515                 0.441
+NCBI rules (v1)                                0.889                 0.653                 0.653                 0.889
+NCBI rules+pruning (v1)                        0.922                 0.680                 0.668                 0.755
+NCBI rules (v2, post-hoc)                      0.901                 0.675                 0.675                 0.901
+v2 + pruning                                   0.923                 0.680                 0.668                 0.755
+v2 hybrid (+train mentions)                    0.944                 0.713                 0.689                 0.756
+
+OVERLAP F1
+method                                          L->L                  S->S                  L->S                  S->L
+train-lookup                                   0.794                 0.393                 0.343                 0.205
+NCBI basic                                     0.447                 0.623                 0.623                 0.447
+NCBI rules (v1)                                0.900                 0.750                 0.750                 0.900
+NCBI rules+pruning (v1)                        0.932                 0.736                 0.744                 0.768
+NCBI rules (v2, post-hoc)                      0.912                 0.751                 0.751                 0.912
+v2 + pruning                                   0.933                 0.736                 0.744                 0.768
+v2 hybrid (+train mentions)                    0.952                 0.776                 0.765                 0.769
+
+F1 on UNSEEN mentions only
+method                                          L->L                  S->S                  L->S                  S->L
+train-lookup                                   0.000                 0.000                 0.000                 0.000
+NCBI basic                                     0.336                 0.408                 0.443                 0.250
+NCBI rules (v1)                                0.779                 0.564                 0.625                 0.871
+NCBI rules+pruning (v1)                        0.864                 0.591                 0.633                 0.677
+NCBI rules (v2, post-hoc)                      0.808                 0.565                 0.626                 0.886
+v2 + pruning                                   0.865                 0.591                 0.633                 0.677
+v2 hybrid (+train mentions)                    0.879                 0.586                 0.631                 0.673
+
+F1 on SEEN mentions only
+method                                          L->L                  S->S                  L->S                  S->L
+train-lookup                                   0.972                 0.449                 0.820                 0.251
+NCBI basic                                     0.524                 0.676                 0.711                 0.914
+NCBI rules (v1)                                0.948                 0.773                 0.690                 0.945
+NCBI rules+pruning (v1)                        0.949                 0.801                 0.730                 0.945
+NCBI rules (v2, post-hoc)                      0.948                 0.832                 0.782                 0.945
+v2 + pruning                                   0.949                 0.801                 0.730                 0.945
+v2 hybrid (+train mentions)                    0.973                 0.867                 0.819                 0.944
+
+Precision / recall (strict):
+train-lookup                           P 0.94 R 0.68         P 0.26 R 0.35         P 0.63 R 0.19         P 0.14 R 0.25
+NCBI basic                             P 0.55 R 0.37         P 0.57 R 0.45         P 0.57 R 0.45         P 0.55 R 0.37
+NCBI rules (v1)                        P 0.87 R 0.91         P 0.65 R 0.63         P 0.65 R 0.63         P 0.87 R 0.91
+NCBI rules+pruning (v1)                P 0.95 R 0.90         P 0.74 R 0.61         P 0.69 R 0.62         P 0.91 R 0.65
+NCBI rules (v2, post-hoc)              P 0.89 R 0.91         P 0.68 R 0.65         P 0.68 R 0.65         P 0.89 R 0.91
+v2 + pruning                           P 0.95 R 0.90         P 0.74 R 0.61         P 0.69 R 0.62         P 0.91 R 0.65
+v2 hybrid (+train mentions)            P 0.93 R 0.96         P 0.71 R 0.68         P 0.69 R 0.66         P 0.88 R 0.66

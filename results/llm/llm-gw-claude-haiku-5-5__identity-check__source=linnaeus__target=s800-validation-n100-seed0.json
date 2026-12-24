@@ -1,0 +1,42 @@
+{
+ "model_config": "anthropic-gw/claude-haiku-5-5/effort=low/T=None/max=1024",
+ "date": "2026-12-20",
+ "status": "ok (identity check)",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 249176,
+  "cached_tokens": 128890,
+  "output_tokens": 1291,
+  "cost_usd": 0.013962999999999996,
+  "new_cost_usd": 0.013091289999999998,
+  "new_input_tokens": 237694,
+  "new_cached_tokens": 125729,
+  "new_output_tokens": 1275
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.54,
+   "recall": 0.7105263157894737,
+   "f1": 0.6136363636363636,
+   "n_pred": 50,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 1.0,
+   "recall": 0.3333333333333333,
+   "f1": 0.5,
+   "n_pred": 3,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.5106382978723404,
+   "recall": 0.8275862068965517,
+   "f1": 0.631578947368421,
+   "n_pred": 47,
+   "n_gold": 29
+  }
+ }
+}

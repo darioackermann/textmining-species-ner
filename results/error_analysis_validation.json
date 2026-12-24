@@ -1,0 +1,669 @@
+{
+ "linnaeus": {
+  "tp": 666,
+  "categories": {
+   "FN: capitalised binomial": 3,
+   "FP: lowercase common name / word": 44,
+   "boundary: gold longer (other tail)": 1,
+   "FN: lowercase common name / word": 22,
+   "FP: other": 3,
+   "FN: single capitalised name (genus-like)": 10,
+   "boundary: head/tail mismatch": 2,
+   "FP: strain / code with digits": 16,
+   "FP: single capitalised name (genus-like)": 25,
+   "FP: human term (annotation convention)": 28,
+   "FP: acronym (virus-like, e.g. HCMV, SIVmac)": 4,
+   "FN: acronym (virus-like, e.g. HCMV, SIVmac)": 4,
+   "FN: other": 3
+  },
+  "examples": {
+   "FN: capitalised binomial": [
+    [
+     "Triticum timopheevi",
+     1
+    ],
+    [
+     "Ashbya gossypii",
+     1
+    ],
+    [
+     "Myrothamnus flabellifolia",
+     1
+    ]
+   ],
+   "FP: lowercase common name / word": [
+    [
+     "plasmid",
+     24
+    ],
+    [
+     "ray",
+     4
+    ],
+    [
+     "sunrise",
+     4
+    ],
+    [
+     "bacteriophage",
+     3
+    ],
+    [
+     "spots",
+     2
+    ],
+    [
+     "bacterium",
+     2
+    ],
+    [
+     "spot",
+     2
+    ],
+    [
+     "mate",
+     1
+    ]
+   ],
+   "boundary: gold longer (other tail)": [
+    [
+     "gold='T . aestivum var Fortal' pred='T . aestivum'",
+     1
+    ]
+   ],
+   "FN: lowercase common name / word": [
+    [
+     "yeast",
+     18
+    ],
+    [
+     "calf",
+     2
+    ],
+    [
+     "salmon",
+     1
+    ],
+    [
+     "murine",
+     1
+    ]
+   ],
+   "FP: other": [
+    [
+     "kV",
+     2
+    ],
+    [
+     "B . O",
+     1
+    ]
+   ],
+   "FN: single capitalised name (genus-like)": [
+    [
+     "Streptococcusfaecium",
+     3
+    ],
+    [
+     "Arabidopsis",
+     2
+    ],
+    [
+     "Drosophila",
+     2
+    ],
+    [
+     "Streptococcusfaecalis",
+     2
+    ],
+    [
+     "Eucalyptus",
+     1
+    ]
+   ],
+   "boundary: head/tail mismatch": [
+    [
+     "gold='yeast' pred='fission yeast'",
+     1
+    ],
+    [
+     "gold='nude mice' pred='mice'",
+     1
+    ]
+   ],
+   "FP: strain / code with digits": [
+    [
+     "3A",
+     8
+    ],
+    [
+     "3a",
+     5
+    ],
+    [
+     "T4",
+     3
+    ]
+   ],
+   "FP: single capitalised name (genus-like)": [
+    [
+     "Plasmid",
+     13
+    ],
+    [
+     "Fisher",
+     7
+    ],
+    [
+     "Mace",
+     2
+    ],
+    [
+     "Puma",
+     1
+    ],
+    [
+     "Laver",
+     1
+    ],
+    [
+     "Suzuki",
+     1
+    ]
+   ],
+   "FP: human term (annotation convention)": [
+    [
+     "subject",
+     16
+    ],
+    [
+     "subjects",
+     8
+    ],
+    [
+     "Subjects",
+     3
+    ],
+    [
+     "women",
+     1
+    ]
+   ],
+   "FP: acronym (virus-like, e.g. HCMV, SIVmac)": [
+    [
+     "TEF",
+     1
+    ],
+    [
+     "CAT",
+     1
+    ],
+    [
+     "GAG",
+     1
+    ],
+    [
+     "ASS",
+     1
+    ]
+   ],
+   "FN: acronym (virus-like, e.g. HCMV, SIVmac)": [
+    [
+     "FAECIUM",
+     3
+    ],
+    [
+     "MMTV",
+     1
+    ]
+   ],
+   "FN: other": [
+    [
+     "S .",
+     3
+    ]
+   ]
+  }
+ },
+ "s800": {
+  "tp": 213,
+  "categories": {
+   "FP: capitalised binomial": 10,
+   "FN: strain / code with digits": 31,
+   "boundary: gold has trailing 'sp. nov.'-style text": 7,
+   "FP: lowercase common name / word": 20,
+   "boundary: gold continues with strain/code": 17,
+   "boundary: gold longer (other tail)": 12,
+   "FN: single capitalised name (genus-like)": 15,
+   "FN: lowercase common name / word": 29,
+   "FP: abbreviated binomial": 6,
+   "FN: other": 11,
+   "FN: acronym (virus-like, e.g. HCMV, SIVmac)": 39,
+   "FP: human term (annotation convention)": 20,
+   "FN: capitalised binomial": 6,
+   "FP: acronym (virus-like, e.g. HCMV, SIVmac)": 4,
+   "FP: single capitalised name (genus-like)": 18,
+   "FP: other": 1,
+   "FN: abbreviated binomial": 3,
+   "boundary: head/tail mismatch": 1
+  },
+  "examples": {
+   "FP: capitalised binomial": [
+    [
+     "Flavobacterium sinopsychrotolerans",
+     2
+    ],
+    [
+     "Alnus fruticosa",
+     2
+    ],
+    [
+     "Valsa melanodiscus",
+     2
+    ],
+    [
+     "Sahlbergella singularis",
+     2
+    ],
+    [
+     "Cytospora umbrina",
+     1
+    ],
+    [
+     "Varroa destructor",
+     1
+    ]
+   ],
+   "FN: strain / code with digits": [
+    [
+     "SIVmac239",
+     7
+    ],
+    [
+     "KMM 3851",
+     6
+    ],
+    [
+     "KMM 3842",
+     6
+    ],
+    [
+     "15 - Je - 017 ( T )",
+     6
+    ],
+    [
+     "herpes simplex virus type 1",
+     1
+    ],
+    [
+     "JA biosynthesis ( spr2 ) mutant",
+     1
+    ],
+    [
+     "JA - overexpression 35S : : prosys plant",
+     1
+    ],
+    [
+     "spr2 mutant plants",
+     1
+    ]
+   ],
+   "boundary: gold has trailing 'sp. nov.'-style text": [
+    [
+     "gold='Methanobacterium petrolearium sp . nov .' pred='Methanobacterium petrolearium'",
+     2
+    ],
+    [
+     "gold='Methanobacterium ferruginis sp . nov .' pred='Methanobacterium ferruginis'",
+     2
+    ],
+    [
+     "gold='Jiangella muralis sp . nov .' pred='Jiangella muralis'",
+     2
+    ],
+    [
+     "gold='Mantamonas plastica sp . n .' pred='Mantamonas plastica'",
+     1
+    ]
+   ],
+   "FP: lowercase common name / word": [
+    [
+     "bacterium",
+     5
+    ],
+    [
+     "mice",
+     2
+    ],
+    [
+     "wheat",
+     2
+    ],
+    [
+     "bees",
+     2
+    ],
+    [
+     "actinobacterium",
+     1
+    ],
+    [
+     "ide",
+     1
+    ],
+    [
+     "mouse",
+     1
+    ],
+    [
+     "mate",
+     1
+    ]
+   ],
+   "boundary: gold continues with strain/code": [
+    [
+     "gold='HIV - 1' pred='HIV'",
+     10
+    ],
+    [
+     "gold='human immunodeficiency virus type 1' pred='human immunodeficiency virus'",
+     2
+    ],
+    [
+     "gold='Jiangella alba YIM 61503 ( T )' pred='Jiangella alba'",
+     1
+    ],
+    [
+     "gold='Jiangella alkaliphila D8 - 87 ( T )' pred='Jiangella alkaliphila'",
+     1
+    ],
+    [
+     "gold='HIV - 1 strain NL4 - 3' pred='HIV'",
+     1
+    ],
+    [
+     "gold='HIV - 2' pred='HIV'",
+     1
+    ],
+    [
+     "gold='B . bacteriovorus HD100' pred='B . bacteriovorus'",
+     1
+    ]
+   ],
+   "boundary: gold longer (other tail)": [
+    [
+     "gold='human cytomegalovirus' pred='human'",
+     2
+    ],
+    [
+     "gold='Jiangella gansuensis YIM 002 ( T )' pred='Jiangella gansuensis YIM 002'",
+     1
+    ],
+    [
+     "gold='Xanthomonas oryzae pv . oryzae' pred='Xanthomonas oryzae'",
+     1
+    ],
+    [
+     "gold='Spodoptera litura Fabricius' pred='Spodoptera litura'",
+     1
+    ],
+    [
+     "gold='Zea mays ( L . )' pred='Zea mays'",
+     1
+    ],
+    [
+     "gold='Sorghum bicolor ( L . )' pred='Sorghum bicolor'",
+     1
+    ],
+    [
+     "gold='Cotesia sesamiae ( Cameron )' pred='Cotesia sesamiae'",
+     1
+    ],
+    [
+     "gold='C . flavipes Cameron' pred='C . flavipes'",
+     1
+    ]
+   ],
+   "FN: single capitalised name (genus-like)": [
+    [
+     "Bdellovibrio",
+     6
+    ],
+    [
+     "Xoo",
+     2
+    ],
+    [
+     "Bt",
+     2
+    ],
+    [
+     "Elephant",
+     2
+    ],
+    [
+     "Hv",
+     1
+    ],
+    [
+     "Hs",
+     1
+    ],
+    [
+     "Yeast",
+     1
+    ]
+   ],
+   "FN: lowercase common name / word": [
+    [
+     "elephant",
+     5
+    ],
+    [
+     "cattle",
+     4
+    ],
+    [
+     "viral",
+     3
+    ],
+    [
+     "measles virus",
+     3
+    ],
+    [
+     "leafminers",
+     2
+    ],
+    [
+     "grey - crowned babbler",
+     2
+    ],
+    [
+     "yeast",
+     2
+    ],
+    [
+     "ring ouzel",
+     1
+    ]
+   ],
+   "FP: abbreviated binomial": [
+    [
+     "S . singularis",
+     5
+    ],
+    [
+     "V . melanodiscus",
+     1
+    ]
+   ],
+   "FN: other": [
+    [
+     "hepatitis B virus",
+     2
+    ],
+    [
+     "Varicella - zoster virus",
+     2
+    ],
+    [
+     "Epstein - Barr virus",
+     2
+    ],
+    [
+     "Theiler ' s murine encephalitis virus",
+     1
+    ],
+    [
+     "Kaposi ' s sarcoma herpesvirus",
+     1
+    ],
+    [
+     "wild - type ( WT ) plant",
+     1
+    ],
+    [
+     "WT plants",
+     1
+    ],
+    [
+     "FGSC species",
+     1
+    ]
+   ],
+   "FN: acronym (virus-like, e.g. HCMV, SIVmac)": [
+    [
+     "HCMV",
+     7
+    ],
+    [
+     "VZV",
+     5
+    ],
+    [
+     "EBV",
+     5
+    ],
+    [
+     "VSV",
+     5
+    ],
+    [
+     "SIVmac",
+     3
+    ],
+    [
+     "SIVsm",
+     3
+    ],
+    [
+     "SIVcpz",
+     3
+    ],
+    [
+     "FGSC",
+     3
+    ]
+   ],
+   "FP: human term (annotation convention)": [
+    [
+     "patients",
+     6
+    ],
+    [
+     "child",
+     5
+    ],
+    [
+     "patient",
+     4
+    ],
+    [
+     "children",
+     1
+    ],
+    [
+     "human",
+     1
+    ],
+    [
+     "people",
+     1
+    ],
+    [
+     "women",
+     1
+    ],
+    [
+     "subject",
+     1
+    ]
+   ],
+   "FN: capitalised binomial": [
+    [
+     "Mycoplasma pneumoniae",
+     2
+    ],
+    [
+     "Simian immunodeficiency virus",
+     1
+    ],
+    [
+     "Magnaporth oryzae",
+     1
+    ],
+    [
+     "African elephant",
+     1
+    ],
+    [
+     "Mauritius kestrel",
+     1
+    ]
+   ],
+   "FP: acronym (virus-like, e.g. HCMV, SIVmac)": [
+    [
+     "IDE",
+     4
+    ]
+   ],
+   "FP: single capitalised name (genus-like)": [
+    [
+     "Gag",
+     15
+    ],
+    [
+     "Mate",
+     1
+    ],
+    [
+     "Sorghum",
+     1
+    ],
+    [
+     "Cacao",
+     1
+    ]
+   ],
+   "FP: other": [
+    [
+     "motA",
+     1
+    ]
+   ],
+   "FN: abbreviated binomial": [
+    [
+     "P falciparum",
+     3
+    ]
+   ],
+   "boundary: head/tail mismatch": [
+    [
+     "gold='Chusquea c . f . scandens' pred='f . scandens'",
+     1
+    ]
+   ]
+  }
+ }
+}

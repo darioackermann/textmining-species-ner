@@ -1,0 +1,26 @@
+done V0 raw NCBI names (sci+common+acronym)
+done V1 + junk-division filter
+done V2 + abbreviations + plurals (generic heuristics)
+done V3 + 'human(s)' only
+done V4 + literature-minimal human words (patient, woman)
+done V5 + full person-word list (engineered on LINNAEUS train/val)
+done V6 + span extension = frozen v2 rules
+
+strict F1 (canonical / overlap in brackets), P and R for strict
+variant                                                                   LINNAEUS val            LINNAEUS test [95% CI]              S800 val                S800 test [95% CI]
+V0 raw NCBI names (sci+common+acronym)                               0.529 (0.53/0.53)     0.441 (0.44/0.45) [0.41-0.47]     0.477 (0.50/0.58)     0.505 (0.52/0.62) [0.47-0.54]
+V1 + junk-division filter                                            0.610 (0.61/0.61)     0.509 (0.51/0.52) [0.47-0.54]     0.505 (0.53/0.62)     0.536 (0.55/0.66) [0.49-0.57]
+V2 + abbreviations + plurals (generic heuristics)                    0.762 (0.76/0.77)     0.667 (0.67/0.68) [0.64-0.69]     0.612 (0.63/0.72)     0.650 (0.66/0.76) [0.61-0.68]
+V3 + 'human(s)' only                                                 0.762 (0.76/0.77)     0.667 (0.67/0.68) [0.64-0.69]     0.612 (0.63/0.72)     0.650 (0.66/0.76) [0.61-0.68]
+V4 + literature-minimal human words (patient, woman)                 0.874 (0.87/0.88)     0.809 (0.81/0.82) [0.79-0.83]     0.603 (0.62/0.71)     0.645 (0.66/0.76) [0.61-0.68]
+V5 + full person-word list (engineered on LINNAEUS train/val)        0.904 (0.90/0.91)     0.901 (0.90/0.91) [0.89-0.92]     0.597 (0.62/0.70)     0.640 (0.65/0.75) [0.61-0.68]
+V6 + span extension = frozen v2 rules                                0.904 (0.90/0.91)     0.901 (0.90/0.91) [0.89-0.92]     0.639 (0.65/0.70)     0.662 (0.68/0.75) [0.63-0.70]
+
+precision / recall (strict), test:
+V0 raw NCBI names (sci+common+acronym)                            linnaeus P 0.55 R 0.37         s800 P 0.57 R 0.45   
+V1 + junk-division filter                                         linnaeus P 0.81 R 0.37         s800 P 0.66 R 0.45   
+V2 + abbreviations + plurals (generic heuristics)                 linnaeus P 0.84 R 0.55         s800 P 0.68 R 0.63   
+V3 + 'human(s)' only                                              linnaeus P 0.84 R 0.55         s800 P 0.68 R 0.63   
+V4 + literature-minimal human words (patient, woman)              linnaeus P 0.88 R 0.75         s800 P 0.66 R 0.63   
+V5 + full person-word list (engineered on LINNAEUS train/val)     linnaeus P 0.89 R 0.91         s800 P 0.65 R 0.63   
+V6 + span extension = frozen v2 rules                             linnaeus P 0.89 R 0.91         s800 P 0.68 R 0.65   

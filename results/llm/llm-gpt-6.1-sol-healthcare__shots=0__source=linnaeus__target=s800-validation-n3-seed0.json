@@ -1,0 +1,42 @@
+{
+ "model_config": "openai/gpt-6.1-sol-healthcare/T=None/max=2048/[('reasoning_effort', 'low')]",
+ "date": "2026-12-20",
+ "status": "ok",
+ "stats": {
+  "n": 3,
+  "api_calls": 3,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 285,
+  "cached_tokens": 0,
+  "output_tokens": 12,
+  "cost_usd": 0.0013800000000000002,
+  "new_cost_usd": 0.0013800000000000002,
+  "new_input_tokens": 285,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 12
+ },
+ "metrics": {
+  "all": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  },
+  "seen": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  },
+  "unseen": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "n_pred": 0,
+   "n_gold": 0
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "model_config": "claude-cli/claude-haiku-4-5/effort=None/think=0",
+ "date": "2026-12-20",
+ "status": "ok",
+ "stats": {
+  "n": 100,
+  "api_calls": 96,
+  "format_failures": 0,
+  "unmatched_mentions": 0,
+  "input_tokens": 56008,
+  "cached_tokens": 0,
+  "output_tokens": 1285,
+  "cost_usd": 0.06243300000000002,
+  "new_cost_usd": 0.06014500000000001,
+  "new_input_tokens": 53900,
+  "new_cached_tokens": 0,
+  "new_output_tokens": 1249
+ },
+ "metrics": {
+  "all": {
+   "precision": 0.5,
+   "recall": 0.7105263157894737,
+   "f1": 0.5869565217391304,
+   "n_pred": 54,
+   "n_gold": 38
+  },
+  "seen": {
+   "precision": 1.0,
+   "recall": 0.2222222222222222,
+   "f1": 0.3636363636363636,
+   "n_pred": 2,
+   "n_gold": 9
+  },
+  "unseen": {
+   "precision": 0.4807692307692308,
+   "recall": 0.8620689655172413,
+   "f1": 0.6172839506172839,
+   "n_pred": 52,
+   "n_gold": 29
+  }
+ }
+}
